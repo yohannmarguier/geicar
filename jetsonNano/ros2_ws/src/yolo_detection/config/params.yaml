@@ -1,0 +1,12 @@
+yolo_detection_node:
+  ros__parameters:
+    # Leave empty to use <share>/yolo_detection/models/best.onnx
+    # model_path: "/root/ros2_ws/src/yolo_detection/models/best.onnx"
+    backend: "onnxruntime"        # onnxruntime | opencv
+    conf_threshold: 0.4           # Minimum confidence to keep a detection
+    iou_threshold: 0.5            # NMS overlap threshold
+    num_threads: 4                # CPU threads (Jetson Nano has 4 cores)
+    max_fps: 0.0                  # Limit processing rate (0 = as fast as possible)
+    image_topic: "image_raw"      # Published by usb_cam
+    publish_annotated_image: true # Publishes detections/image (only computed if someone subscribes)
+    web_port: 8080                # Live view in a browser: http://<jetson_ip>:8080 (0 = disabled)

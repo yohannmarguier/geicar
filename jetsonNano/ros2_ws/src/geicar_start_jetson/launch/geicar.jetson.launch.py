@@ -27,6 +27,16 @@ def generate_launch_description():
         emulate_tty=True
     )
 
+    yolo_params = os.path.join(
+        get_package_share_directory("yolo_detection"), "config", "params.yaml")
+
+    yolo_node = Node(
+        package="yolo_detection",
+        executable="yolo_node",
+        parameters=[yolo_params],
+        emulate_tty=True
+    )
+
     system_check_ack_node = Node(
         package="system_check_ack",
         executable="system_check_ack_node",
@@ -36,6 +46,7 @@ def generate_launch_description():
 
     ld.add_action(lidar_node)
     ld.add_action(camera_node)
+    ld.add_action(yolo_node)
     ld.add_action(system_check_ack_node)
 
     return ld

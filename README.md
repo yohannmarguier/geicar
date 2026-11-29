@@ -39,7 +39,7 @@ The projects are (or were) surpervised by:
     * raspberryPI3: Everything about raspberry setup
     * nucleoL476: Stuff about GPS-RTK and IMU
     * nucleoF103: informations on motors control, main power and ultrasonics sensors
-    * jetsonNano: Directory containing info on IA, Camera and Lidar
+    * jetsonNano: Directory containing info on IA, Camera and Lidar (object detection: [yolo_detection/README.md](jetsonNano/ros2_ws/src/yolo_detection/README.md))
     * simulation: if you want to setup a carla simulation environment
 
 __warning__
