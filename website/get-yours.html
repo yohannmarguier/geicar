@@ -1,129 +1,173 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>EcoSense - Get Yours</title>
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>EcoSense — Open Source &amp; Contact</title>
+  <meta name="description" content="EcoSense source code, technical stack and contact form. ROS 2, slam_toolbox, Nav2, YOLOv8n — built by the Lunch Team at INSA Toulouse.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EcoSense — Open Source &amp; Contact">
+  <meta property="og:description" content="Explore the EcoSense code and get in touch with the team.">
+  <meta property="og:image" content="https://geicar-ecosense.netlify.app/assets/img/car-hero.jpg">
+  <meta property="og:url" content="https://geicar-ecosense.netlify.app/get-yours.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .bg-mint { background-color: #effceb; }
-    .bg-deep { background-color: #274e13; }
-    .bg-primary { background-color: #4f943c; }
-    .bg-medium { background-color: #73b54f; }
-    .bg-soft { background-color: #9fd08e; }
-    .bg-sage { background-color: #b8daac; }
-    .bg-hold { background-color: #FF69B4; }
-    
-    .text-deep { color: #274e13; }
-    .text-primary { color: #4f943c; }
-    .text-medium { color: #73b54f; }
-    
-    .border-primary { border-color: #4f943c; }
-    .border-soft { border-color: #9fd08e; }
-    .border-sage { border-color: #b8daac; }
-  </style>
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="bg-[#effceb] text-gray-800 font-sans flex flex-col min-h-screen">
-  
-  <!-- SHARED NAVIGATION BAR -->
-  <nav class="bg-[#274e13] text-white border-b border-[#274e13] sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-3 text-xl font-bold tracking-tight text-[#effceb]">
-        <i class="fa-solid fa-leaf text-[#9fd08e]"></i> <span>EcoSense</span>
+<body class="bg-mint text-gray-800 flex flex-col min-h-screen">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="bg-deep text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-mint">
+        <i class="fa-solid fa-leaf text-leaf"></i> <span>EcoSense <span class="text-pink">by Lunch Team</span></span>
       </a>
-      <div class="hidden md:flex space-x-8 font-medium text-sm">
-        <a href="index.html" class="hover:text-[#FF69B4] transition ">Home</a>
-        <a href="documentation.html" class="hover:text-[#FF69B4] transition ">Documentation</a>
-        <a href="team.html" class="hover:text-[#FF69B4] transition ">Team</a>
-        <a href="car.html" class="hover:text-[#FF69B4] transition ">The Car</a>
-        <a href="get-yours.html" class="hover:text-[#FF69B4] transition text-[#FF69B4] font-bold underline underline-offset-8">Get Yours</a>
-      </div>
-      <a href="https://github.com/yohannmarguier/geicar" target="_blank" class="bg-[#4f943c] hover:bg-[#FF69B4] text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-sm">
-        <i class="fa-brands fa-github text-sm"></i> GitHub
-      </a>
-    </div>
-  </nav>
-
-
-  <div class="max-w-7xl mx-auto px-6 py-12 flex-grow w-full space-y-12">
-    <!-- TITLE -->
-    <div class="text-center max-w-3xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-bold text-[#274e13]">Build & Deploy ECOSense</h1>
-      <p class="text-gray-600 mt-2 text-sm">Open-hardware specifications, ROS 2 packages, and collaboration inquiries.</p>
-    </div>
-
-    <!-- OPEN SOURCE PACKAGE GRID -->
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl mb-4 border border-[#9fd08e]">
-          <i class="fa-solid fa-code-branch"></i>
-        </div>
-        <h3 class="text-xl font-bold text-[#274e13] mb-3">1. ROS 2 Codebase</h3>
-        <p class="text-sm text-gray-600 mb-6 leading-relaxed">Clone our ROS 2 workspaces including power sensing nodes, telemetry HMI bridges, and NAV2 configurations.</p>
-        <a href="https://github.com/yohannmarguier/geicar" target="_blank" class="inline-flex items-center gap-2 bg-[#274e13] hover:bg-[#4f943c] text-white px-4 py-2 rounded-lg text-xs font-semibold transition">
-          <i class="fa-brands fa-github"></i> Repository Access
+      <nav class="hidden md:flex gap-8 text-sm font-medium" aria-label="Main">
+        <a href="index.html" class="hover:text-pink transition">Home</a>
+        <a href="documentation.html" class="hover:text-pink transition">Documentation</a>
+        <a href="team.html" class="hover:text-pink transition">Team</a>
+        <a href="car.html" class="hover:text-pink transition">The Car</a>
+        <a href="get-yours.html" class="text-pink font-bold underline underline-offset-8" aria-current="page">Open Source</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-brands fa-github text-sm"></i> GitHub
         </a>
-      </div>
-
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl mb-4 border border-[#9fd08e]">
-          <i class="fa-solid fa-cubes"></i>
-        </div>
-        <h3 class="text-xl font-bold text-[#274e13] mb-3">2. Hardware & CAD Files</h3>
-        <p class="text-sm text-gray-600 mb-6 leading-relaxed">Download 3D printable CAD models (.STL) for the waste container, sensor mounts, and arm attachments.</p>
-        <span class="inline-block bg-[#effceb] text-[#274e13] text-xs font-bold px-3 py-2 rounded-lg border border-[#9fd08e]">Open Hardware (BOM included)</span>
-      </div>
-
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl mb-4 border border-[#9fd08e]">
-          <i class="fa-solid fa-box-archive"></i>
-        </div>
-        <h3 class="text-xl font-bold text-[#274e13] mb-3">3. Docker Dev Environment</h3>
-        <p class="text-sm text-gray-600 mb-6 leading-relaxed">Get started instantly using pre-configured Docker development containers with ROS 2 Humble pre-installed.</p>
-        <span class="inline-block bg-[#effceb] text-[#274e13] text-xs font-bold px-3 py-2 rounded-lg border border-[#9fd08e]">Docker Compose Ready</span>
+        <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg bg-primary text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-primary px-4 pb-4 text-sm" aria-label="Mobile">
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="index.html">Home</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="documentation.html">Documentation</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="team.html">Team</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="car.html">The Car</a>
+      <a class="block py-3 border-b border-primary/60 font-bold text-pink" href="get-yours.html">Open Source</a>
+      <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-xs font-semibold"><i class="fa-brands fa-github"></i> GitHub</a>
+    </nav>
+  </header>
 
-    <!-- INQUIRY FORM -->
-    <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-[#9fd08e]">
-      <h2 class="text-2xl font-bold text-[#274e13] mb-2 text-center">Get In Touch & Collaborate</h2>
-      <p class="text-xs text-gray-600 text-center mb-6">Interested in deploying ECOSense in your research facility, university, or public hall?</p>
-      
-      <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your interest! The ECOSense team will respond shortly.');">
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 w-full space-y-12 md:space-y-14">
+
+    <!-- ============ TITLE ============ -->
+    <div class="text-center max-w-3xl mx-auto">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-deep">Open Source &amp; Contact</h1>
+      <p class="mt-2 text-gray-600 text-sm md:text-base">All of our code and project documents are public. Feel free to explore them, reuse them or contact the team.</p>
+    </div>
+
+    <!-- ============ RESOURCES ============ -->
+    <section class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-7 border border-sage hover:border-pink transition flex flex-col">
+        <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-brands fa-github"></i></div>
+        <h2 class="mt-4 text-xl font-bold text-deep">Source code</h2>
+        <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">ROS 2 workspaces for the car: energy acquisition, emergency stop, SLAM and navigation configuration, AI vision nodes and this website.</p>
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 bg-deep hover:bg-pink text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+          <i class="fa-brands fa-github"></i> Open the repository
+        </a>
+      </article>
+      <article class="bg-white rounded-2xl p-7 border border-sage hover:border-pink transition flex flex-col">
+        <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-solid fa-book-open"></i></div>
+        <h2 class="mt-4 text-xl font-bold text-deep">Documentation</h2>
+        <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">Project plan, state-of-the-art studies (LiDAR/SLAM, embedded AI vision) and every sprint review deck.</p>
+        <a href="documentation.html" class="mt-6 inline-flex items-center justify-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+          <i class="fa-solid fa-arrow-right"></i> Browse documentation
+        </a>
+      </article>
+      <article class="bg-white rounded-2xl p-7 border border-sage hover:border-pink transition flex flex-col">
+        <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-brands fa-google-drive"></i></div>
+        <h2 class="mt-4 text-xl font-bold text-deep">Project drive</h2>
+        <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">Shared folder containing the reports, slide decks and working documents.</p>
+        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 bg-white hover:bg-pink hover:text-white hover:border-pink text-deep border-2 border-deep px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+          <i class="fa-brands fa-google-drive"></i> Open the drive
+        </a>
+      </article>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Technical stack</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-leaf p-5">
+          <h3 class="font-bold text-deep">Navigation</h3>
+          <p class="mt-2 text-sm text-gray-600">ROS 2 · RPLidar · rf2o · robot_localization (EKF) · slam_toolbox · Nav2 · explore_lite · Foxglove</p>
+        </div>
+        <div class="bg-white rounded-xl border border-leaf p-5">
+          <h3 class="font-bold text-deep">AI Vision</h3>
+          <p class="mt-2 text-sm text-gray-600">YOLOv8n · custom waste dataset · NVIDIA Jetson Nano · ROS integration</p>
+        </div>
+        <div class="bg-white rounded-xl border border-leaf p-5">
+          <h3 class="font-bold text-deep">Energy</h3>
+          <p class="mt-2 text-sm text-gray-600">ACS725 Hall-effect sensors · voltage dividers · Arduino + Grove shield · Raspberry Pi</p>
+        </div>
+        <div class="bg-white rounded-xl border border-leaf p-5">
+          <h3 class="font-bold text-deep">Robotic arm</h3>
+          <p class="mt-2 text-sm text-gray-600">Inverse kinematics, based on the open-source AgRoboticsResearch project</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT FORM (Netlify Forms) ============ -->
+    <section id="contact" class="max-w-3xl mx-auto bg-white rounded-3xl p-6 md:p-10 border border-sage shadow-sm">
+      <h2 class="text-2xl font-bold text-deep text-center">Contact the team</h2>
+      <p class="mt-5 text-sm text-gray-600 text-center">A question about the project, an internship or a collaboration? Send us a message.</p>
+
+      <div id="form-success" class="hidden mt-8 bg-white rounded-xl border border-leaf p-5 text-deep text-center">
+        <i class="fa-solid fa-circle-check text-primary text-2xl"></i>
+        <p class="mt-2 font-semibold">Thank you, your message has been sent.</p>
+        <p class="text-sm">The EcoSense team will get back to you soon.</p>
+      </div>
+
+      <!-- Netlify detects this form at deploy time (data-netlify). Submissions appear in Netlify → Forms. -->
+      <form id="contact-form" name="contact" method="POST" action="get-yours.html?sent=1#contact" data-netlify="true" netlify-honeypot="company-website" class="mt-8 space-y-4">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden"><label>Leave this field empty <input name="company-website"></label></p>
         <div class="grid md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-[#274e13] mb-1">Your Name</label>
-            <input type="text" placeholder="John Doe" class="w-full bg-[#effceb]/50 border border-[#b8daac] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#4f943c]" required>
+            <label for="name" class="block text-xs font-bold text-deep mb-1">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required class="w-full bg-mint border border-sage rounded-lg px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink/40 focus:border-pink">
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#274e13] mb-1">Email Address</label>
-            <input type="email" placeholder="john@example.com" class="w-full bg-[#effceb]/50 border border-[#b8daac] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#4f943c]" required>
+            <label for="email" class="block text-xs font-bold text-deep mb-1">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="w-full bg-mint border border-sage rounded-lg px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink/40 focus:border-pink">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-[#274e13] mb-1">Organization / Institution</label>
-          <input type="text" placeholder="University, Lab, or Company Name" class="w-full bg-[#effceb]/50 border border-[#b8daac] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#4f943c]">
+          <label for="organization" class="block text-xs font-bold text-deep mb-1">Organisation <span class="font-normal text-gray-400">(optional)</span></label>
+          <input id="organization" name="organization" type="text" autocomplete="organization" class="w-full bg-mint border border-sage rounded-lg px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink/40 focus:border-pink">
         </div>
         <div>
-          <label class="block text-xs font-bold text-[#274e13] mb-1">Project Details / Message</label>
-          <textarea rows="4" placeholder="Describe your interest in ECOSense..." class="w-full bg-[#effceb]/50 border border-[#b8daac] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#4f943c]" required></textarea>
+          <label for="message" class="block text-xs font-bold text-deep mb-1">Message</label>
+          <textarea id="message" name="message" rows="5" required class="w-full bg-mint border border-sage rounded-lg px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink/40 focus:border-pink"></textarea>
         </div>
-        <button type="submit" class="w-full bg-[#4f943c] hover:bg-[#73b54f] text-white font-bold py-3 rounded-xl transition shadow-md">
-          Send Inquiry
+        <button type="submit" class="w-full bg-deep hover:bg-pink text-white font-semibold py-3 rounded-xl transition shadow-md">
+          <i class="fa-solid fa-paper-plane mr-2"></i> Send message
         </button>
       </form>
-    </div>
-  </div>
+      <script>
+        if (new URLSearchParams(location.search).has('sent')) {
+          document.getElementById('contact-form').classList.add('hidden');
+          document.getElementById('form-success').classList.remove('hidden');
+        }
+      </script>
+    </section>
 
-  
-  <!-- SHARED FOOTER -->
-  <footer class="bg-[#274e13] text-[#b8daac] py-8 border-t border-[#4f943c]">
-    <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-2">
-      <p class="font-medium">© 2026 ECOSense Project — Autonomous Eco-Robotics & Energy Telemetry Platform (GEIcar).</p>
-      <p class="text-[#FF69B4]">Developed at INSA Toulouse — GEI Department.</p>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-deep text-sage py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-3">
+      <div class="flex justify-center flex-wrap gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-github text-sm"></i> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-google-drive text-sm"></i> Project Drive</a>
+      </div>
+      <p class="font-medium">© 2026–2027 EcoSense Project — Autonomous Eco-Robotics &amp; Energy Telemetry Platform (GEIcar).</p>
+      <p class="text-pink">Developed at INSA Toulouse — GEI Department.</p>
     </div>
   </footer>
 

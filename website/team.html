@@ -1,250 +1,197 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>EcoSense - Team</title>
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>EcoSense — Team</title>
+  <meta name="description" content="Meet the Lunch Team: seven GEI engineering students at INSA Toulouse building the EcoSense autonomous waste-collecting vehicle.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EcoSense — The Lunch Team">
+  <meta property="og:description" content="Seven INSA Toulouse engineering students across energy, navigation, AI vision and robotics.">
+  <meta property="og:image" content="https://geicar-ecosense.netlify.app/assets/img/car-hero.jpg">
+  <meta property="og:url" content="https://geicar-ecosense.netlify.app/team.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .bg-mint { background-color: #effceb; }
-    .bg-deep { background-color: #274e13; }
-    .bg-primary { background-color: #4f943c; }
-    .bg-medium { background-color: #73b54f; }
-    .bg-soft { background-color: #9fd08e; }
-    .bg-sage { background-color: #b8daac; }
-    .bg-hold { background-color: #FF69B4; }
-    
-    .text-deep { color: #274e13; }
-    .text-primary { color: #4f943c; }
-    .text-medium { color: #73b54f; }
-    
-    .border-primary { border-color: #4f943c; }
-    .border-soft { border-color: #9fd08e; }
-    .border-sage { border-color: #b8daac; }
-  </style>
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="bg-[#effceb] text-gray-800 font-sans flex flex-col min-h-screen">
-  
-  <!-- SHARED NAVIGATION BAR -->
-  <nav class="bg-[#274e13] text-white border-b border-[#274e13] sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-3 text-xl font-bold tracking-tight text-[#effceb]">
-        <i class="fa-solid fa-leaf text-[#9fd08e]"></i> <span>EcoSense</span>
+<body class="bg-mint text-gray-800 flex flex-col min-h-screen">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="bg-deep text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-mint">
+        <i class="fa-solid fa-leaf text-leaf"></i> <span>EcoSense <span class="text-pink">by Lunch Team</span></span>
       </a>
-      <div class="hidden md:flex space-x-8 font-medium text-sm">
-        <a href="index.html" class="hover:text-[#FF69B4] transition ">Home</a>
-        <a href="documentation.html" class="hover:text-[#FF69B4] transition ">Documentation</a>
-        <a href="team.html" class="hover:text-[#FF69B4] transition text-[#FF69B4] font-bold underline underline-offset-8">Team</a>
-        <a href="car.html" class="hover:text-[#FF69B4] transition ">The Car</a>
-        <a href="get-yours.html" class="hover:text-[#FF69B4] transition ">Get Yours</a>
-      </div>
-      <a href="https://github.com/yohannmarguier/geicar" target="_blank" class="bg-[#4f943c] hover:bg-[#FF69B4] text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-sm">
-        <i class="fa-brands fa-github text-sm"></i> GitHub
-      </a>
-    </div>
-  </nav>
-
-
-  <!-- TEAM SECTION CONTAINER -->
-<div class="max-w-7xl mx-auto px-6 py-12 flex-grow w-full space-y-16">
-  
-  <!-- TITLE & INTRO -->
-  <div class="text-center max-w-3xl mx-auto space-y-3">
-    <span class="inline-block bg-[#FF69B4]/15 text-[#274e13] text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider border border-[#FF69B4]/40">
-      <i class="fa-solid fa-users text-[#4f943c] mr-1"></i> Meet The Engineers of the Lunch Team
-    </span>
-    <h1 class="text-3xl md:text-5xl font-extrabold text-[#274e13] tracking-tight">
-      Project Team & Organization
-    </h1>
-    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
-      A 7-member student engineering team at INSA Toulouse (GEI Department) working collaboratively across specialized technical domains.
-    </p>
-  </div>
-
-  <!-- SECTION 1: THE 7 TEAM MEMBERS WITH PHOTOS & LINKEDIN LINKS -->
-  <section id="team-members" class="space-y-6">
-    <div class="text-center md:text-left border-b border-[#9fd08e] pb-4">
-      <h2 class="text-2xl font-bold text-[#274e13] flex items-center gap-2 justify-center md:justify-start">
-        <i class="fa-solid fa-user-group text-[#4f943c]"></i> Team Members
-      </h2>
-      <p class="text-xs text-gray-500 mt-1">INSA Toulouse — 5th Year GEI Engineering Students (click a member to view their LinkedIn)</p>
-    </div>
-
-    <!-- GRID OF THE 7 MEMBERS -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
-      
-      <!-- Member 1: Adarsh -->
-      <a href="https://www.linkedin.com/in/adarsh-bassant-koumar-b869a125b" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/adarsh.jpeg" alt="Adarsh" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Adarsh <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 2: Bastien -->
-      <a href="https://www.linkedin.com/in/bastiencv" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/bastien.jpeg" alt="Bastien" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Bastien <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 3: Emilie -->
-      <a href="https://www.linkedin.com/in/emiliemontaigu" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/emilie.jpeg" alt="Emilie" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Emilie <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 4: Joshua -->
-      <a href="https://www.linkedin.com/in/joshua-touboul-rosette" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/joshua.jpeg" alt="Joshua" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Joshua <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 5: Marine -->
-      <a href="https://www.linkedin.com/in/marine-ouvrard" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/marine.jpeg" alt="Marine" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Marine <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 6: Melik -->
-      <a href="https://www.linkedin.com/in/m%C3%A9lik-mili-687a7922b" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/melik.jpeg" alt="Melik" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Melik <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-      <!-- Member 7: Yohann -->
-      <a href="https://www.linkedin.com/in/yohann-marguier-469898341" target="_blank" rel="noopener noreferrer" class="group bg-white p-4 rounded-2xl border border-[#9fd08e] hover:border-[#FF69B4] hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center justify-between cursor-pointer">
-        <div class="w-20 h-20 bg-[#fde8ef] border-2 border-[#FF69B4] rounded-full overflow-hidden mb-3 flex items-center justify-center text-[#274e13] font-bold text-xl shadow-sm">
-          <img src="Document/yohann.jpeg" alt="Yohann" class="w-full h-full object-cover" onerror="this.remove();">
-        </div>
-        <h3 class="font-bold text-sm text-[#274e13] group-hover:text-[#FF69B4] transition flex items-center gap-1.5">
-          Yohann <i class="fa-brands fa-linkedin text-[#0A66C2] text-xs"></i>
-        </h3>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- SECTION 2: SUBTEAMS GRID -->
-<section id="subteams" class="space-y-6">
-  <div class="text-center md:text-left border-b border-[#9fd08e] pb-4">
-    <h2 class="text-2xl font-bold text-[#274e13] flex items-center gap-2 justify-center md:justify-start">
-      <i class="fa-solid fa-layer-group text-[#4f943c]"></i> Technical Subteams
-    </h2>
-    <p class="text-xs text-gray-500 mt-1">Task allocation matching project features and member specialties</p>
-  </div>
-
-  <!-- CONTENEUR FLEX CENTRÉ (PERMET DE CENTRER LES 2 DU BAS) -->
-  <div class="flex flex-wrap justify-center gap-6">
-    
-    <!-- 1. Energy & Power Telemetry -->
-    <div class="w-full md:w-[calc(33.333%-1rem)] max-w-sm bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition text-center flex flex-col justify-between">
-      <div>
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#9fd08e] text-xl">
-          <i class="fa-solid fa-bolt"></i>
-        </div>
-        <h3 class="font-bold text-lg text-[#274e13] mb-2">Energy & Power Telemetry</h3>
-        <p class="text-xs text-gray-600 mb-4 leading-relaxed">Instantaneous & cumulative power tracking across vehicle components.</p>
-      </div>
-      <div>
-        <span class="inline-block bg-[#fde8ef] text-[#274e13] text-xs font-bold px-3 py-1 rounded-full border border-[#f48fb1]">Bastien, Emilie, Yohann, Melik</span>
+      <nav class="hidden md:flex gap-8 text-sm font-medium" aria-label="Main">
+        <a href="index.html" class="hover:text-pink transition">Home</a>
+        <a href="documentation.html" class="hover:text-pink transition">Documentation</a>
+        <a href="team.html" class="text-pink font-bold underline underline-offset-8" aria-current="page">Team</a>
+        <a href="car.html" class="hover:text-pink transition">The Car</a>
+        <a href="get-yours.html" class="hover:text-pink transition">Open Source</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-brands fa-github text-sm"></i> GitHub
+        </a>
+        <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg bg-primary text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-primary px-4 pb-4 text-sm" aria-label="Mobile">
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="index.html">Home</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="documentation.html">Documentation</a>
+      <a class="block py-3 border-b border-primary/60 font-bold text-pink" href="team.html">Team</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="car.html">The Car</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="get-yours.html">Open Source</a>
+      <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-xs font-semibold"><i class="fa-brands fa-github"></i> GitHub</a>
+    </nav>
+  </header>
 
-    <!-- 2. Autonomous Navigation -->
-    <div class="w-full md:w-[calc(33.333%-1rem)] max-w-sm bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition text-center flex flex-col justify-between">
-      <div>
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#9fd08e] text-xl">
-          <i class="fa-solid fa-compass"></i>
-        </div>
-        <h3 class="font-bold text-lg text-[#274e13] mb-2">Autonomous Navigation</h3>
-        <p class="text-xs text-gray-600 mb-4 leading-relaxed">SLAM mapping, NAV2 path planning, obstacle sensing, and safety thresholding (&le;10 cm).</p>
-      </div>
-      <div>
-        <span class="inline-block bg-[#fde8ef] text-[#274e13] text-xs font-bold px-3 py-1 rounded-full border border-[#f48fb1]">Joshua, Emilie, Adarsh, Marine</span>
-      </div>
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 w-full space-y-12 md:space-y-14">
+
+    <!-- ============ TITLE ============ -->
+    <div class="text-center max-w-3xl mx-auto">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-deep">The Lunch Team</h1>
+      <p class="mt-2 text-gray-600 text-sm md:text-base">Seven 5th-year engineering students from the GEI department at INSA Toulouse, each working across several technical areas.</p>
     </div>
 
-    <!-- 3. Collection & Arm Manipulation -->
-    <div class="w-full md:w-[calc(33.333%-1rem)] max-w-sm bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition text-center flex flex-col justify-between">
-      <div>
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#9fd08e] text-xl">
-          <i class="fa-solid fa-gears"></i>
+    <!--
+      TEAM PHOTO SLOT — once you have a group photo, save it as assets/img/team.jpg and uncomment:
+      <div class="p-2 bg-primary rounded-2xl shadow-xl">
+        <img src="assets/img/team.jpg" alt="The Lunch Team with the EcoSense car" class="rounded-xl w-full aspect-[21/9] object-cover">
+      </div>
+    -->
+
+    <!-- ============ MEMBERS ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Who we are</h2>
+      <p class="mt-4 text-sm text-gray-500">Click a member to open their LinkedIn profile.</p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="https://www.linkedin.com/in/adarsh-bassant-koumar-b869a125b" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/adarsh.jpeg" alt="Adarsh" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Adarsh <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Navigation · AI Vision</p>
+        </a>
+        <a href="https://www.linkedin.com/in/bastiencv" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/bastien.jpeg" alt="Bastien" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Bastien <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Energy · Robotic Arm</p>
+        </a>
+        <a href="https://www.linkedin.com/in/emiliemontaigu" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/emilie.jpeg" alt="Emilie" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Emilie <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Energy · Navigation · HMI</p>
+        </a>
+        <a href="https://www.linkedin.com/in/joshua-touboul-rosette" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/joshua.jpeg" alt="Joshua" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Joshua <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Navigation · Robotic Arm</p>
+        </a>
+        <a href="https://www.linkedin.com/in/marine-ouvrard" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/marine.jpeg" alt="Marine" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Marine <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Navigation · AI Vision · HMI</p>
+        </a>
+        <a href="https://www.linkedin.com/in/m%C3%A9lik-mili-687a7922b" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/melik.jpeg" alt="Melik" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Melik <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Energy · Robotic Arm</p>
+        </a>
+        <a href="https://www.linkedin.com/in/yohann-marguier-469898341" target="_blank" rel="noopener noreferrer" class="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(14.285%-0.86rem)] bg-white rounded-2xl p-4 sm:p-5 border border-sage hover:border-pink hover:-translate-y-1 hover:shadow-md transition text-center">
+          <img src="Document/yohann.jpeg" alt="Yohann" loading="lazy" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover border-4 border-sage group-hover:border-pink transition">
+          <h3 class="mt-3 font-bold text-deep group-hover:text-pink transition">Yohann <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm"></i></h3>
+          <p class="mt-1 text-[11px] text-gray-500 leading-snug">Energy · AI Vision</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SUBTEAMS ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Technical subteams</h2>
+
+      <div class="mt-8 md:overflow-x-auto rounded-xl overflow-hidden">
+        <table class="table-cards w-full text-left text-sm">
+          <thead class="bg-deep text-white">
+            <tr>
+              <th class="px-5 py-3 font-semibold">Subteam</th>
+              <th class="px-5 py-3 font-semibold">Scope</th>
+              <th class="px-5 py-3 font-semibold">Members</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-sage">
+            <tr class="row-bar">
+              <td data-label="Subteam" class="px-5 py-4 font-bold text-deep whitespace-nowrap"><i class="fa-solid fa-bolt text-primary mr-2"></i>Energy</td>
+              <td data-label="Scope" class="px-5 py-4 text-gray-700">Power and cumulative energy per component, power profiling, carbon footprint.</td>
+              <td data-label="Members" class="px-5 py-4 text-gray-500">Bastien, Emilie, Yohann, Melik</td>
+            </tr>
+            <tr class="row-bar">
+              <td data-label="Subteam" class="px-5 py-4 font-bold text-deep whitespace-nowrap"><i class="fa-solid fa-compass text-primary mr-2"></i>Navigation</td>
+              <td data-label="Scope" class="px-5 py-4 text-gray-700">LiDAR SLAM, Nav2 autonomous exploration, emergency stop (30 cm LiDAR / 20 cm ultrasonic).</td>
+              <td data-label="Members" class="px-5 py-4 text-gray-500">Joshua, Emilie, Adarsh, Marine</td>
+            </tr>
+            <tr class="row-bar">
+              <td data-label="Subteam" class="px-5 py-4 font-bold text-deep whitespace-nowrap"><i class="fa-solid fa-brain text-primary mr-2"></i>AI Vision</td>
+              <td data-label="Scope" class="px-5 py-4 text-gray-700">Waste dataset, YOLOv8n training and benchmarking, deployment on the Jetson.</td>
+              <td data-label="Members" class="px-5 py-4 text-gray-500">Marine, Adarsh, Yohann</td>
+            </tr>
+            <tr class="row-bar">
+              <td data-label="Subteam" class="px-5 py-4 font-bold text-deep whitespace-nowrap"><i class="fa-solid fa-gears text-primary mr-2"></i>Robotic Arm</td>
+              <td data-label="Scope" class="px-5 py-4 text-gray-700">Inverse kinematics, gripper control, targeting from LiDAR and camera data.</td>
+              <td data-label="Members" class="px-5 py-4 text-gray-500">Joshua, Bastien, Melik</td>
+            </tr>
+            <tr class="row-bar">
+              <td data-label="Subteam" class="px-5 py-4 font-bold text-deep whitespace-nowrap"><i class="fa-solid fa-sliders text-primary mr-2"></i>Website &amp; HMI</td>
+              <td data-label="Scope" class="px-5 py-4 text-gray-700">Public website, documentation, supervision interface and integration.</td>
+              <td data-label="Members" class="px-5 py-4 text-gray-500">Marine, Emilie</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ METHODOLOGY ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Agile methodology</h2>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-leaf p-6">
+          <h3 class="font-bold text-deep flex items-center gap-2"><i class="fa-solid fa-rotate text-pink"></i> Two-week sprints</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Six sprints, each opened with objectives and measurable validation criteria for every subteam.</p>
         </div>
-        <h3 class="font-bold text-lg text-[#274e13] mb-2">Collection & Arm Manipulation</h3>
-        <p class="text-xs text-gray-600 mb-4 leading-relaxed">Robotic arm kinematics, end-effector control, and onboard container storage.</p>
-      </div>
-      <div>
-        <span class="inline-block bg-[#fde8ef] text-[#274e13] text-xs font-bold px-3 py-1 rounded-full border border-[#f48fb1]">Joshua, Bastien, Melik</span>
-      </div>
-    </div>
-
-    <!-- 4. AI Vision & Detection -->
-    <div class="w-full md:w-[calc(50%-1rem)] max-w-md bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition text-center flex flex-col justify-between">
-      <div>
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#9fd08e] text-xl">
-          <i class="fa-solid fa-brain"></i>
+        <div class="bg-white rounded-xl border border-leaf p-6">
+          <h3 class="font-bold text-deep flex items-center gap-2"><i class="fa-solid fa-comments text-pink"></i> Activity reports</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Regular reports built around three questions: what was done, what blocked us, what comes next.</p>
         </div>
-        <h3 class="font-bold text-lg text-[#274e13] mb-2">AI Vision & Detection</h3>
-        <p class="text-xs text-gray-600 mb-4 leading-relaxed">YOLO image processing model, camera calibration, and waste localization.</p>
-      </div>
-      <div>
-        <span class="inline-block bg-[#fde8ef] text-[#274e13] text-xs font-bold px-3 py-1 rounded-full border border-[#f48fb1]">Marine, Adarsh, Yohann</span>
-      </div>
-    </div>
-
-    <!-- 5. Skills, Setup & HMI -->
-    <div class="w-full md:w-[calc(50%-1rem)] max-w-md bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition text-center flex flex-col justify-between">
-      <div>
-        <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#9fd08e] text-xl">
-          <i class="fa-solid fa-sliders"></i>
+        <div class="bg-white rounded-xl border border-leaf p-6">
+          <h3 class="font-bold text-deep flex items-center gap-2"><i class="fa-solid fa-person-chalkboard text-pink"></i> Sprint reviews</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Each sprint ends with a review and live demo. Scrum Master and Product Owner roles rotate every sprint.</p>
         </div>
-        <h3 class="font-bold text-lg text-[#274e13] mb-2">Skills, Setup & HMI</h3>
-        <p class="text-xs text-gray-600 mb-4 leading-relaxed">System integration, web interface telemetry stream, and project coordination.</p>
       </div>
-      <div>
-        <span class="inline-block bg-[#fde8ef] text-[#274e13] text-xs font-bold px-3 py-1 rounded-full border border-[#f48fb1]">Marine, Emilie</span>
+      <a href="documentation.html" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-pink transition">
+        See every sprint review and its slides <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-deep text-sage py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-3">
+      <div class="flex justify-center flex-wrap gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-github text-sm"></i> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-google-drive text-sm"></i> Project Drive</a>
       </div>
+      <p class="font-medium">© 2026–2027 EcoSense Project — Autonomous Eco-Robotics &amp; Energy Telemetry Platform (GEIcar).</p>
+      <p class="text-pink">Developed at INSA Toulouse — GEI Department.</p>
     </div>
+  </footer>
 
-  </div>
-</section>
-
-  <!-- SECTION 3: AGILE METHODOLOGY SUMMARY -->
-  <section id="methodology" class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e]">
-    <h2 class="text-xl font-bold text-[#274e13] mb-4 flex items-center gap-2">
-      <i class="fa-solid fa-diagram-project text-[#4f943c]"></i> Schedule Control & Agile Methodology
-    </h2>
-    <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-600 leading-relaxed">
-      <div>
-        <h4 class="font-bold text-[#274e13] mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-rotate text-[#FF69B4]"></i> Frequent Activity Reports
-        </h4>
-        <p>Bi-weekly reports structured around three key sync questions: what was completed, difficulties encountered, and upcoming tasks. Rotating Scrum Master and Product Owner roles each sprint foster complete team agility.</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-[#274e13] mb-2 flex items-center gap-2
+</body>
+</html>

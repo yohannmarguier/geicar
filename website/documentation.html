@@ -1,426 +1,407 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>EcoSense - Documentation</title>
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>EcoSense — Documentation</title>
+  <meta name="description" content="EcoSense technical documentation: project plan, state-of-the-art studies, sprint roadmap, sprint review slides and operational requirements.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EcoSense — Documentation &amp; progress">
+  <meta property="og:description" content="Project plan, research, sprint reviews and requirements of the EcoSense autonomous vehicle.">
+  <meta property="og:image" content="https://geicar-ecosense.netlify.app/assets/img/car-hero.jpg">
+  <meta property="og:url" content="https://geicar-ecosense.netlify.app/documentation.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .bg-mint { background-color: #effceb; }
-    .bg-deep { background-color: #274e13; }
-    .bg-primary { background-color: #4f943c; }
-    .bg-medium { background-color: #73b54f; }
-    .bg-soft { background-color: #9fd08e; }
-    .bg-sage { background-color: #b8daac; }
-    .bg-hold { background-color: #FF69B4; }
-    .bg-holdsoft { background-color: #fde8ef; }
-
-    .text-deep { color: #274e13; }
-    .text-primary { color: #4f943c; }
-    .text-medium { color: #73b54f; }
-    
-    .border-primary { border-color: #4f943c; }
-    .border-soft { border-color: #9fd08e; }
-    .border-sage { border-color: #b8daac; }
-  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="bg-[#effceb] text-gray-800 font-sans flex flex-col min-h-screen">
-  
-  <!-- SHARED NAVIGATION BAR -->
-  <nav class="bg-[#274e13] text-white border-b border-[#274e13] sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-3 text-xl font-bold tracking-tight text-[#effceb]">
-        <i class="fa-solid fa-leaf text-[#9fd08e]"></i> 
-        <span>EcoSense <span class="text-[#FF69B4]">
+<body class="bg-mint text-gray-800 flex flex-col min-h-screen">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="bg-deep text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-mint">
+        <i class="fa-solid fa-leaf text-leaf"></i> <span>EcoSense <span class="text-pink">by Lunch Team</span></span>
       </a>
-      <div class="hidden md:flex space-x-8 font-medium text-sm">
-        <a href="index.html" class="hover:text-[#FF69B4] transition">Home</a>
-        <a href="documentation.html" class="hover:text-[#FF69B4] transition text-[#FF69B4] font-bold underline underline-offset-8">Documentation</a>
-        <a href="team.html" class="hover:text-[#FF69B4] transition">Team</a>
-        <a href="car.html" class="hover:text-[#FF69B4] transition">The Car</a>
-        <a href="get-yours.html" class="hover:text-[#FF69B4] transition">Get Yours</a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium" aria-label="Main">
+        <a href="index.html" class="hover:text-pink transition">Home</a>
+        <a href="documentation.html" class="text-pink font-bold underline underline-offset-8" aria-current="page">Documentation</a>
+        <a href="team.html" class="hover:text-pink transition">Team</a>
+        <a href="car.html" class="hover:text-pink transition">The Car</a>
+        <a href="get-yours.html" class="hover:text-pink transition">Open Source</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-brands fa-github text-sm"></i> GitHub
+        </a>
+        <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg bg-primary text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars"></i></button>
       </div>
-      <a href="https://github.com/yohannmarguier/geicar" target="_blank" class="bg-[#4f943c] hover:bg-[#FF69B4] text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-sm">
-        <i class="fa-brands fa-github text-sm"></i> GitHub
-      </a>
     </div>
-  </nav>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-primary px-4 pb-4 text-sm" aria-label="Mobile">
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="index.html">Home</a>
+      <a class="block py-3 border-b border-primary/60 font-bold text-pink" href="documentation.html">Documentation</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="team.html">Team</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="car.html">The Car</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="get-yours.html">Open Source</a>
+      <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-xs font-semibold"><i class="fa-brands fa-github"></i> GitHub</a>
+    </nav>
+  </header>
 
-  <div class="max-w-7xl mx-auto px-6 py-12 flex-grow w-full space-y-14">
-    
-    <!-- HEADER TITLE -->
-    <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="inline-block bg-[#FF69B4]/15 text-[#274e13] text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider border border-[#FF69B4]/40">
-        <i class="fa-solid fa-book-open text-[#4f943c] mr-1"></i> Engineering Hub
-      </span>
-      <h1 class="text-3xl md:text-5xl font-extrabold text-[#274e13] tracking-tight">Technical Documentation & Progress</h1>
-      <p class="text-gray-600 text-sm md:text-base">Project plan, state-of-the-art research, vehicle evolution across sprints, and presentation archives.</p>
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 w-full space-y-12 md:space-y-14">
+
+    <!-- ============ TITLE ============ -->
+    <div class="text-center max-w-3xl mx-auto">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-deep">Documentation &amp; progress</h1>
+      <p class="mt-2 text-gray-600 text-sm md:text-base">Project plan, state-of-the-art research, sprint-by-sprint evolution of the vehicle and the presentation archive.</p>
     </div>
 
-    <!-- 1. PROJECT & VEHICLE EVOLUTION (SPRINT 0 TO SPRINT 5 — CURRENT: SPRINT 2) -->
-    <section class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e] space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#effceb] pb-4">
+    <!-- ============ 1. ROADMAP (SPRINT 0 → 5 — CURRENT: SPRINT 3) ============ -->
+    <section>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-[#274e13] flex items-center gap-2">
-            <i class="fa-solid fa-car-side text-[#FF69B4]"></i> GEIcar Evolution Roadmap (Sprint 0 to 5)
-          </h2>
-          <p class="text-xs text-gray-500 mt-1">Tracking project foundations and hardware/software maturity of our autonomous vehicle.</p>
+          <h2 class="text-2xl font-bold text-deep">Sprint 0 to 5</h2>
         </div>
-        <span class="inline-flex items-center gap-2 bg-[#fde8ef] text-[#274e13] text-xs font-bold px-4 py-2 rounded-full border border-[#FF69B4]">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#FF69B4] animate-pulse"></span> Current Stage: Sprint 2
+        <span class="inline-flex items-center gap-2 self-start md:self-auto bg-blush text-deep text-xs font-bold px-4 py-2 rounded-full border border-pink">
+          <span class="w-2.5 h-2.5 rounded-full bg-pink animate-pulse"></span> Current stage: Sprint 3
         </span>
       </div>
 
-      <!-- 6-STEP PROGRESSION TRACKER (SP0 + 5 VEHICLE SPRINTS) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 pt-2">
-        
-        <!-- Sprint 0 (Completed) -->
-        <div class="p-4 rounded-xl bg-[#effceb] border border-[#4f943c] relative">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-extrabold text-[#4f943c] uppercase">Sprint 0</span>
-            <i class="fa-solid fa-circle-check text-[#4f943c]"></i>
-          </div>
-          <div class="text-center my-3 text-[#274e13] text-2xl">
-            <i class="fa-solid fa-compass-drafting"></i>
-          </div>
-          <h4 class="font-bold text-xs text-[#274e13] text-center">Study & Framing</h4>
-          <p class="text-[11px] text-gray-600 text-center mt-1">Topic analysis, Project Plan drafting & LiDAR / AI state of the art.</p>
+      <p class="mt-4 text-xs text-gray-500 lg:hidden"><i class="fa-solid fa-hand-pointer mr-1"></i> Swipe to see every sprint</p>
+      <div class="swipe-row mt-3 lg:mt-6 -mx-4 px-4 lg:mx-0 lg:px-0 flex lg:grid lg:grid-cols-6 gap-4 overflow-x-auto lg:overflow-visible pb-2 pt-1">
+        <!-- Sprint 0 (done) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-white rounded-xl border border-leaf p-4">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-primary uppercase tracking-wider">Sprint 0</span><i class="fa-solid fa-circle-check text-primary"></i></div>
+          <div class="text-center my-3 text-deep text-2xl"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3 class="font-bold text-sm text-deep text-center">Study &amp; framing</h3>
+          <p class="text-[11px] text-gray-600 text-center mt-1">Topic analysis, project plan and LiDAR / AI state of the art.</p>
         </div>
-
-        <!-- Sprint 1 (Completed) -->
-        <div class="p-4 rounded-xl bg-[#effceb] border border-[#4f943c] relative">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-extrabold text-[#4f943c] uppercase">Sprint 1</span>
-            <i class="fa-solid fa-circle-check text-[#4f943c]"></i>
-          </div>
-          <div class="text-center my-3 text-[#274e13] text-2xl">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <h4 class="font-bold text-xs text-[#274e13] text-center">Safety & Sensors</h4>
-          <p class="text-[11px] text-gray-600 text-center mt-1">LiDAR + 6 ultrasonics E-Stop (0.20m / &lt;10cm), ESP8266 power sensors & YOLO tests.</p>
+        <!-- Sprint 1 (done) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-white rounded-xl border border-leaf p-4">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-primary uppercase tracking-wider">Sprint 1</span><i class="fa-solid fa-circle-check text-primary"></i></div>
+          <div class="text-center my-3 text-deep text-2xl"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="font-bold text-sm text-deep text-center">Safety &amp; sensors</h3>
+          <p class="text-[11px] text-gray-600 text-center mt-1">LiDAR + 6 ultrasonics E-stop (0.20 m / &lt;10 cm), ESP8266 power sensors &amp; YOLO tests.</p>
         </div>
-
-        <!-- Sprint 2 (ACTIVE / CURRENT LEVEL) -->
-        <div class="p-4 rounded-xl bg-[#fde8ef] border-2 border-[#FF69B4] shadow-md relative transform lg:-translate-y-1">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-extrabold text-[#FF69B4] uppercase">Sprint 2 (Active)</span>
-            <i class="fa-solid fa-spinner fa-spin text-[#FF69B4]"></i>
-          </div>
-          <div class="text-center my-3 text-[#FF69B4] text-3xl">
-            <i class="fa-solid fa-route"></i>
-          </div>
-          <h4 class="font-bold text-xs text-[#274e13] text-center">Patrol, AI & Logs</h4>
-          <p class="text-[11px] text-gray-700 text-center mt-1">Room patrol & environment labeling, custom YOLO training & CSV energy logs.</p>
+        <!-- Sprint 2 (done) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-white rounded-xl border border-leaf p-4">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-primary uppercase tracking-wider">Sprint 2</span><i class="fa-solid fa-circle-check text-primary"></i></div>
+          <div class="text-center my-3 text-deep text-2xl"><i class="fa-solid fa-route"></i></div>
+          <h3 class="font-bold text-sm text-deep text-center">SLAM, energy &amp; AI</h3>
+          <p class="text-[11px] text-gray-600 text-center mt-1">LiDAR SLAM mapping, Hall-effect power monitoring (Wh), YOLOv8n on Jetson &amp; public website.</p>
         </div>
-
-        <!-- Sprint 3 (Upcoming) -->
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 opacity-80">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold text-gray-500 uppercase">Sprint 3</span>
-            <i class="fa-regular fa-clock text-gray-400"></i>
-          </div>
-          <div class="text-center my-3 text-gray-400 text-2xl">
-            <i class="fa-solid fa-crosshairs"></i>
-          </div>
-          <h4 class="font-bold text-xs text-gray-700 text-center">Precision Docking</h4>
-          <p class="text-[11px] text-gray-500 text-center mt-1">Autonomous target approach (&lt;10 cm) & global carbon footprint analysis.</p>
+        <!-- Sprint 3 (ACTIVE) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-blush rounded-xl p-4 border-2 border-pink lg:-translate-y-1 shadow-md">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-pink uppercase tracking-wider">Sprint 3 · Active</span><i class="fa-solid fa-spinner fa-spin text-pink"></i></div>
+          <div class="text-center my-3 text-pink text-3xl"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3 class="font-bold text-sm text-deep text-center">Exploration &amp; footprint</h3>
+          <p class="text-[11px] text-gray-700 text-center mt-1">Nav2 autonomous exploration, power profiling &amp; carbon footprint, model retraining &amp; arm targeting.</p>
         </div>
-
-        <!-- Sprint 4 (Upcoming) -->
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 opacity-80">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold text-gray-500 uppercase">Sprint 4</span>
-            <i class="fa-regular fa-clock text-gray-400"></i>
-          </div>
-          <div class="text-center my-3 text-gray-400 text-2xl">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <h4 class="font-bold text-xs text-gray-700 text-center">Arm Pick & HMI</h4>
-          <p class="text-[11px] text-gray-500 text-center mt-1">Robotic arm waste grasping, onboard storage & live telemetry dashboard.</p>
+        <!-- Sprint 4 (upcoming) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-white rounded-xl p-4 border border-sage">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sprint 4</span><i class="fa-regular fa-clock text-gray-400"></i></div>
+          <div class="text-center my-3 text-gray-300 text-2xl"><i class="fa-solid fa-robot"></i></div>
+          <h3 class="font-bold text-sm text-gray-600 text-center">Arm pick &amp; HMI</h3>
+          <p class="text-[11px] text-gray-500 text-center mt-1">Robotic arm waste grasping, on-board storage &amp; live telemetry dashboard.</p>
         </div>
-
-        <!-- Sprint 5 (Upcoming) -->
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 opacity-80">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold text-gray-500 uppercase">Sprint 5</span>
-            <i class="fa-solid fa-flag-checkered text-gray-400"></i>
-          </div>
-          <div class="text-center my-3 text-gray-400 text-2xl">
-            <i class="fa-solid fa-award"></i>
-          </div>
-          <h4 class="font-bold text-xs text-gray-700 text-center">Full Ecocollecte</h4>
-          <p class="text-[11px] text-gray-500 text-center mt-1">End-to-end autonomous patrol scenario & final jury demonstration.</p>
+        <!-- Sprint 5 (upcoming) -->
+        <div class="shrink-0 w-[72%] sm:w-[45%] lg:w-auto bg-white rounded-xl p-4 border border-sage">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sprint 5</span><i class="fa-solid fa-flag-checkered text-gray-400"></i></div>
+          <div class="text-center my-3 text-gray-300 text-2xl"><i class="fa-solid fa-award"></i></div>
+          <h3 class="font-bold text-sm text-gray-600 text-center">Full Ecocollecte</h3>
+          <p class="text-[11px] text-gray-500 text-center mt-1">End-to-end autonomous patrol scenario &amp; final jury demonstration.</p>
         </div>
-
       </div>
     </section>
 
-    <!-- 2. PROJECT PLAN & STATE OF THE ART (LIDAR & AI) -->
-    <section class="grid md:grid-cols-3 gap-6">
-      
-      <!-- Project Plan Card -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl border border-[#9fd08e]">
-              <i class="fa-solid fa-file-contract"></i>
-            </div>
-            <span class="text-xs font-bold bg-[#fde8ef] text-[#274e13] px-3 py-1 rounded-full border border-[#f48fb1]">Core Document</span>
-          </div>
-          <h3 class="text-lg font-bold text-[#274e13] mb-2">ECOSense Project Plan</h3>
-          <p class="text-xs text-gray-600 leading-relaxed mb-4">
-            Complete engineering baseline produced during Sprint 0: stakeholder matrix, functional backlog, operational requirements, Agile schedule control, and risk matrix.
-          </p>
-        </div>
-        <a href="Document/Project plan EcoSense.docx.pdf" target="_blank" class="w-full py-2.5 px-4 bg-[#effceb] hover:bg-[#FF69B4]  text-[#274e13] hover:text-white border border-[#9fd08e] hover:border-[#FF69B4] text-xs font-bold rounded-xl transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-download"></i> View Project Plan (PDF)
-        </a>
-      </div>
+    <!-- ============ 2. PROJECT PLAN & STATE OF THE ART ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Project plan &amp; state of the art</h2>
 
-      <!-- State of the Art: LiDAR & SLAM -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl border border-[#9fd08e]">
-              <i class="fa-solid fa-broadcast-tower"></i>
-            </div>
-            <span class="text-xs font-bold bg-[#fde8ef] text-[#274e13] px-3 py-1 rounded-full border border-[#f48fb1]">State of the Art</span>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl p-6 border border-sage hover:border-pink transition flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-solid fa-file-contract"></i></div>
+            <span class="text-[11px] font-bold bg-blush text-deep px-3 py-1 rounded-full border border-pink/40">Core document</span>
           </div>
-          <h3 class="text-lg font-bold text-[#274e13] mb-2">LiDAR & SLAM Navigation</h3>
-          <p class="text-xs text-gray-600 leading-relaxed mb-4">
-            Comparative study of RPLidar & ultrasonic fusion (<code class="bg-gray-100 px-1 rounded">/scan</code>, <code class="bg-gray-100 px-1 rounded">/us_data</code>), ROS 2 SLAM mapping, environment labeling, and NAV2 path-planning optimization.
-          </p>
-        </div>
-        <a href="Document/SOTA_LiDAR_SLAM.pdf" target="_blank" class="w-full py-2.5 px-4 bg-[#effceb] hover:bg-[#FF69B4] text-[#274e13] hover:text-white border border-[#9fd08e] hover:border-[#FF69B4] text-xs font-bold rounded-xl transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-file-lines"></i> Read LiDAR Study
-        </a>
-      </div>
+          <h3 class="mt-4 text-lg font-bold text-deep">EcoSense project plan</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">Engineering baseline from Sprint 0: stakeholder matrix, functional backlog, operational requirements, Agile schedule and risk matrix.</p>
+          <a href="Document/Project plan EcoSense.docx.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center gap-2 bg-deep hover:bg-pink text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+            <i class="fa-solid fa-file-pdf"></i> View project plan
+          </a>
+        </article>
 
-      <!-- State of the Art: Embedded AI Vision -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e] hover:border-[#FF69B4] transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 bg-[#effceb] text-[#4f943c] rounded-xl flex items-center justify-center text-xl border border-[#9fd08e]">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <span class="text-xs font-bold bg-[#fde8ef] text-[#274e13] px-3 py-1 rounded-full border border-[#f48fb1]">State of the Art</span>
+        <article class="bg-white rounded-2xl p-6 border border-sage hover:border-pink transition flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-solid fa-satellite-dish"></i></div>
+            <span class="text-[11px] font-bold bg-blush text-deep px-3 py-1 rounded-full border border-pink/40">State of the art</span>
           </div>
-          <h3 class="text-lg font-bold text-[#274e13] mb-2">Embedded AI Vision (YOLO)</h3>
-          <p class="text-xs text-gray-600 leading-relaxed mb-4">
-            Benchmark of lightweight YOLO architectures, custom waste dataset creation (cans, cups, bottles), and real-time inference deployment on NVIDIA Jetson Nano.
-          </p>
-        </div>
-        <a href="Document/IA.pdf" target="_blank" class="w-full py-2.5 px-4 bg-[#effceb] hover:bg-[#FF69B4] text-[#274e13] hover:text-white border border-[#9fd08e] hover:border-[#FF69B4] text-xs font-bold rounded-xl transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-file-lines"></i> Read AI Vision Study
-        </a>
-      </div>
+          <h3 class="mt-4 text-lg font-bold text-deep">LiDAR &amp; SLAM navigation</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">RPLidar and ultrasonic fusion (<code class="bg-mint px-1 rounded text-xs">/scan</code>, <code class="bg-mint px-1 rounded text-xs">/us_data</code>), ROS 2 SLAM mapping, environment labelling and Nav2 path planning.</p>
+          <a href="Document/LIDAR.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center gap-2 bg-deep hover:bg-pink text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+            <i class="fa-solid fa-file-pdf"></i> Read LiDAR study
+          </a>
+        </article>
 
+        <article class="bg-white rounded-2xl p-6 border border-sage hover:border-pink transition flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-xl"><i class="fa-solid fa-brain"></i></div>
+            <span class="text-[11px] font-bold bg-blush text-deep px-3 py-1 rounded-full border border-pink/40">State of the art</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-deep">Embedded AI vision (YOLO)</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed flex-grow">Benchmark of lightweight YOLO models, custom waste dataset (cans, cups, bottles) and real-time inference on the NVIDIA Jetson Nano.</p>
+          <a href="Document/IA.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center gap-2 bg-deep hover:bg-pink text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+            <i class="fa-solid fa-file-pdf"></i> Read AI vision study
+          </a>
+        </article>
+      </div>
     </section>
 
-    <!-- 3. SPRINTS MISSIONS & SLIDES ARCHIVE -->
-    <section class="bg-white p-8 rounded-2xl shadow-sm border border-[#9fd08e]">
-      <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 pb-4 border-b border-gray-100">
-        <div>
-          <h2 class="text-xl font-bold text-[#274e13] flex items-center gap-2">
-            <i class="fa-solid fa-person-chalkboard text-[#4f943c]"></i> Sprint Reviews, Missions & Slides
-          </h2>
-          <p class="text-xs text-gray-500 mt-1">Updated continuously with completed milestones, research objectives, and presentation decks.</p>
-        </div>
+    <!-- ============ 3. SPRINT 2 IN PICTURES ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Sprint 2 in pictures</h2>
+      <p class="mt-4 text-sm text-gray-500">Click a picture to enlarge it.</p>
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure>
+          <img src="assets/img/energy-monitor.jpg" alt="Live power monitoring of the car's boards" data-lightbox loading="lazy" class="w-full h-44 object-cover rounded-xl border-4 border-sage hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600"><strong class="text-deep">Energy:</strong> live power and Wh per board</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/energy-bench.jpg" alt="Sensor readings checked against a multimeter" data-lightbox loading="lazy" class="w-full h-44 object-cover rounded-xl border-4 border-sage hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600"><strong class="text-deep">Energy:</strong> readings checked with a multimeter</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/yolo-detections.jpg" alt="YOLOv8n detections on the waste dataset" data-lightbox loading="lazy" class="w-full h-44 object-cover rounded-xl border-4 border-sage hover:border-pink transition bg-white">
+          <figcaption class="mt-2 text-xs text-gray-600"><strong class="text-deep">AI vision:</strong> YOLOv8n predictions</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/robotic-arm.jpg" alt="Robotic arm reaching a commanded position" data-lightbox loading="lazy" class="w-full h-44 object-cover rounded-xl border-4 border-sage hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600"><strong class="text-deep">Robotic arm:</strong> inverse kinematics</figcaption>
+        </figure>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
+    <!-- ============ 4. SPRINT REVIEWS & SLIDES ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Sprint reviews &amp; slides</h2>
+
+      <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
         <!-- SP0 -->
-        <div class="p-5 rounded-xl border border-[#9fd08e] bg-[#effceb]/40 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP0 — Framing & State of the Art</span>
-              <span class="text-[11px] bg-[#4f943c] text-white px-2.5 py-0.5 rounded-full font-semibold">Done · 03/11</span>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1.5 mt-3 list-disc list-inside">
-              <li>Subject comprehension & legacy GEIcar hardware/ROS2 audit</li>
-              <li>Drafting of the <strong>ECOSense Project Plan</strong> (backlog, risks, Agile setup)</li>
-              <li><strong>State-of-the-art</strong> research on LiDAR/SLAM & embedded AI vision</li>
-            </ul>
+        <article class="bg-white rounded-2xl p-6 border border-sage flex flex-col">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-deep">SP0 · Framing &amp; state of the art</h3>
+            <span class="shrink-0 text-[11px] bg-primary text-white px-2.5 py-0.5 rounded-full font-semibold">Done · 03/11</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-[#b8daac]/50 flex justify-between items-center">
-            <span class="text-[11px] text-gray-500 font-mono">Framing & SOTA</span>
-            <a href="Document/Slide0.pdf" target="_blank" class="text-xs font-bold text-[#4f943c] hover:text-[#FF69B4] flex items-center gap-1 transition">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Slides
-            </a>
+          <ul class="mt-4 text-sm text-gray-600 space-y-1.5 list-disc pl-5 flex-grow">
+            <li>Subject analysis and audit of the existing GEIcar hardware/ROS 2</li>
+            <li>Drafting of the <strong>EcoSense project plan</strong> (backlog, risks, Agile setup)</li>
+            <li><strong>State-of-the-art</strong> research on LiDAR/SLAM and embedded AI vision</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-sage flex justify-between items-center">
+            <span class="text-xs text-gray-500">Framing review</span>
+            <a href="Document/Slide0.pdf" target="_blank" rel="noopener" class="text-sm font-semibold text-primary hover:text-pink transition"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Open slides</a>
           </div>
-        </div>
+        </article>
 
         <!-- SP1 -->
-        <div class="p-5 rounded-xl border border-[#9fd08e] bg-[#effceb]/40 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP1 — Safety, Energy & AI</span>
-              <span class="text-[11px] bg-[#4f943c] text-white px-2.5 py-0.5 rounded-full font-semibold">Done · 17/11</span>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1.5 mt-3 list-disc list-inside">
-              <li><strong>Energy:</strong> Grove ACS725 + voltage divider on ESP8266 (<code class="bg-white px-1 rounded">A0</code>) & <code class="bg-white px-1 rounded">/energy</code></li>
-              <li><strong>E-Stop:</strong> RPLidar (0.20m zones) + 6 ultrasonics (&lt;10cm), <code class="bg-white px-1 rounded">safety_node</code> & <code class="bg-white px-1 rounded">voiture.sh</code></li>
-              <li><strong>AI & Web:</strong> YOLO tested on Jetson, dataset started; Home & Team pages live</li>
-            </ul>
+        <article class="bg-white rounded-2xl p-6 border border-sage flex flex-col">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-deep">SP1 · Safety, energy &amp; AI</h3>
+            <span class="shrink-0 text-[11px] bg-primary text-white px-2.5 py-0.5 rounded-full font-semibold">Done · 17/11</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-[#b8daac]/50 flex justify-between items-center">
-            <span class="text-[11px] text-gray-500 font-mono">18-Slide Review</span>
-            <a href="Document/Slide1.pdf" target="_blank" class="text-xs font-bold text-[#4f943c] hover:text-[#FF69B4] flex items-center gap-1 transition">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Slides
-            </a>
+          <ul class="mt-4 text-sm text-gray-600 space-y-1.5 list-disc pl-5 flex-grow">
+            <li><strong>Energy:</strong> Grove ACS725 + voltage divider on ESP8266 and <code class="bg-mint px-1 rounded text-xs">/energy</code> topic</li>
+            <li><strong>E-stop:</strong> RPLidar (0.20 m zones) + 6 ultrasonics (&lt;10 cm), <code class="bg-mint px-1 rounded text-xs">safety_node</code></li>
+            <li><strong>AI &amp; web:</strong> YOLO tested on the Jetson, dataset started; Home &amp; Team pages live</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-sage flex justify-between items-center">
+            <span class="text-xs text-gray-500">18-slide review</span>
+            <a href="Document/Slide1.pdf" target="_blank" rel="noopener" class="text-sm font-semibold text-primary hover:text-pink transition"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Open slides</a>
           </div>
-        </div>
+        </article>
 
-        <!-- SP2 (CURRENT) -->
-        <div class="p-5 rounded-xl border-2 border-[#FF69B4] bg-[#fde8ef]/60 flex flex-col justify-between shadow-sm">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP2 — Patrol, AI & Logs</span>
-              <span class="text-[11px] bg-[#FF69B4] text-white px-2.5 py-0.5 rounded-full font-semibold">Current · 01/12</span>
-            </div>
-            <ul class="text-xs text-gray-700 space-y-1.5 mt-3 list-disc list-inside">
-              <li><strong>Energy:</strong> Multiplexer wiring, dashboard link & CSV/graph logs</li>
-              <li><strong>Navigation:</strong> Map position estimation, room patrol & obstacle labeling</li>
-              <li><strong>AI Vision:</strong> Complete dataset, train/evaluate model & integrate on car</li>
-              <li><strong>Website:</strong> Build Documentation page & deploy via GitHub Pages</li>
-            </ul>
+        <!-- SP2 -->
+        <article class="bg-white rounded-2xl p-6 border border-sage flex flex-col">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-deep">SP2 · SLAM, energy &amp; AI</h3>
+            <span class="shrink-0 text-[11px] bg-primary text-white px-2.5 py-0.5 rounded-full font-semibold">Done · 01/12</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-[#f48fb1]/50 flex justify-between items-center">
-            <span class="text-[11px] text-[#274e13] font-mono font-semibold">In Progress</span>
-            <a href="Document/Slides_SP2.pdf" target="_blank" class="text-xs font-bold text-[#FF69B4] hover:text-[#274e13] flex items-center gap-1 transition">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Slides
-            </a>
+          <ul class="mt-4 text-sm text-gray-600 space-y-1.5 list-disc pl-5 flex-grow">
+            <li><strong>Energy:</strong> ACS725 Hall-effect sensors (no common mode) + Arduino, P = V × I and cumulative Wh sent to the Pi</li>
+            <li><strong>Navigation:</strong> LiDAR SLAM (rf2o + EKF + slam_toolbox), live map in Foxglove, E-stop 30 cm LiDAR / 20 cm ultrasonic</li>
+            <li><strong>AI vision:</strong> YOLOv8n dataset and benchmark, deployed on the Jetson via ROS; +300 real-world photos</li>
+            <li><strong>Website:</strong> documentation page and public site on Netlify</li>
+            <li><strong>Robotic arm:</strong> inverse kinematics to reach an exact position</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-sage flex justify-between items-center">
+            <span class="text-xs text-gray-500">28-slide review</span>
+            <a href="Document/Slide2.pdf" target="_blank" rel="noopener" class="text-sm font-semibold text-primary hover:text-pink transition"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Open slides</a>
           </div>
-        </div>
+        </article>
 
-        <!-- SP3 -->
-        <div class="p-5 rounded-xl border border-gray-200 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP3 — Docking & Carbon</span>
-              <span class="text-[11px] bg-gray-200 text-gray-700 px-2.5 py-0.5 rounded-full font-semibold">Planned · 15/12</span>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1.5 mt-3 list-disc list-inside">
-              <li>Camera-LiDAR fusion & 3D waste localization</li>
-              <li>Autonomous approach & docking (&lt;10 cm)</li>
-              <li>Global carbon footprint estimation</li>
-            </ul>
+        <!-- SP3 (CURRENT) -->
+        <article class="bg-blush rounded-2xl p-6 flex flex-col border-2 border-pink shadow-sm">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-deep">SP3 · Exploration &amp; footprint</h3>
+            <span class="shrink-0 text-[11px] bg-pink text-white px-2.5 py-0.5 rounded-full font-semibold">Current · 15/12</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
-            <span class="text-[11px] text-gray-400 font-mono">Upcoming</span>
+          <ul class="mt-4 text-sm text-gray-700 space-y-1.5 list-disc pl-5 flex-grow">
+            <li><strong class="text-deep">Energy:</strong> 4 current sensors, power profile per mission phase, footprint table (manufacturing vs. use, kg CO₂e)</li>
+            <li><strong class="text-deep">Navigation:</strong> Nav2 (Hybrid-A* + MPPI) and explore_lite autonomous mapping, return to start position</li>
+            <li><strong class="text-deep">AI vision:</strong> distance-balanced dataset (up to 2 m), retrain YOLOv8n and update the Jetson</li>
+            <li><strong class="text-deep">Robotic arm:</strong> LiDAR + camera data to send the arm to the waste position</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-pink/40 flex justify-between items-center">
+            <span class="text-xs text-deep font-semibold">In progress</span>
             <span class="text-xs text-gray-400 italic">Slides pending</span>
           </div>
-        </div>
+        </article>
 
         <!-- SP4 -->
-        <div class="p-5 rounded-xl border border-gray-200 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP4 — Arm & Storage</span>
-              <span class="text-[11px] bg-gray-200 text-gray-700 px-2.5 py-0.5 rounded-full font-semibold">Planned · 12/01</span>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1.5 mt-3 list-disc list-inside">
-              <li>Robotic arm kinematics & waste grasping</li>
-              <li>Onboard container waste deposit</li>
-              <li>Live camera & telemetry HMI dashboard</li>
-            </ul>
+        <article class="bg-white/60 rounded-2xl p-6 border border-dashed border-sage flex flex-col">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-gray-600">SP4 · Arm &amp; storage</h3>
+            <span class="shrink-0 text-[11px] bg-mint text-deep border border-leaf px-2.5 py-0.5 rounded-full font-semibold">Planned · 12/01</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
-            <span class="text-[11px] text-gray-400 font-mono">Upcoming</span>
+          <ul class="mt-4 text-sm text-gray-500 space-y-1.5 list-disc pl-5 flex-grow">
+            <li>Robotic arm waste grasping</li>
+            <li>On-board container deposit</li>
+            <li>Live camera &amp; telemetry HMI dashboard</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-sage flex justify-between items-center">
+            <span class="text-xs text-gray-400">Upcoming</span>
             <span class="text-xs text-gray-400 italic">Slides pending</span>
           </div>
-        </div>
+        </article>
 
         <!-- SP5 -->
-        <div class="p-5 rounded-xl border border-gray-200 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="font-bold text-[#274e13] text-sm">SP5 — Final Scenario</span>
-              <span class="text-[11px] bg-gray-200 text-gray-700 px-2.5 py-0.5 rounded-full font-semibold">Planned · 27/01</span>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1.5 mt-3 list-disc list-inside">
-              <li>Full end-to-end Ecocollecte patrol</li>
-              <li>Final report & project poster</li>
-              <li>Final jury demonstration</li>
-            </ul>
+        <article class="bg-white/60 rounded-2xl p-6 border border-dashed border-sage flex flex-col">
+          <div class="flex justify-between items-start gap-3">
+            <h3 class="font-bold text-gray-600">SP5 · Final scenario</h3>
+            <span class="shrink-0 text-[11px] bg-mint text-deep border border-leaf px-2.5 py-0.5 rounded-full font-semibold">Planned · 27/01</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
-            <span class="text-[11px] text-gray-400 font-mono">Upcoming</span>
+          <ul class="mt-4 text-sm text-gray-500 space-y-1.5 list-disc pl-5 flex-grow">
+            <li>Full end-to-end Ecocollecte patrol</li>
+            <li>Final report &amp; project poster</li>
+            <li>Final jury demonstration</li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-sage flex justify-between items-center">
+            <span class="text-xs text-gray-400">Upcoming</span>
             <span class="text-xs text-gray-400 italic">Slides pending</span>
           </div>
-        </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- 4. OPERATIONAL REQUIREMENTS TABLE -->
-    <section class="bg-white rounded-2xl shadow-sm border border-[#9fd08e] overflow-hidden">
-      <div class="bg-[#274e13] px-6 py-4 border-b border-[#4f943c] flex justify-between items-center">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-list-check text-[#9fd08e]"></i> Operational Requirements
-        </h2>
-        <span class="text-xs bg-[#4f943c] text-white px-3 py-1 rounded-full">v1.0 Specifications</span>
+    <!-- ============ 5. DEMO VIDEOS ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Demo videos</h2>
+      <!--
+        VIDEO SLOTS — replace each placeholder <div class="relative aspect-video ..."> with:
+          <video class="w-full aspect-video rounded-xl bg-black" src="assets/video/slam.mp4" poster="..." controls muted playsinline></video>
+        or a YouTube embed (recommended, upload as "Unlisted"):
+          <iframe class="w-full aspect-video rounded-xl" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="..." allowfullscreen></iframe>
+      -->
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <figure>
+          <div class="p-1.5 bg-primary rounded-2xl">
+            <div class="relative aspect-video rounded-xl overflow-hidden bg-deep">
+              <img src="assets/img/car-corridor.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-deep/70 flex flex-col items-center justify-center text-white">
+                <span class="w-14 h-14 rounded-full bg-pink flex items-center justify-center text-xl"><i class="fa-solid fa-play ml-1"></i></span>
+                <p class="mt-3 text-sm font-semibold">Coming soon</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-sm text-deep font-semibold">LiDAR mapping &amp; emergency stop</figcaption>
+        </figure>
+        <figure>
+          <div class="p-1.5 bg-primary rounded-2xl">
+            <div class="relative aspect-video rounded-xl overflow-hidden bg-deep">
+              <img src="assets/img/robotic-arm.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-deep/70 flex flex-col items-center justify-center text-white">
+                <span class="w-14 h-14 rounded-full bg-pink flex items-center justify-center text-xl"><i class="fa-solid fa-play ml-1"></i></span>
+                <p class="mt-3 text-sm font-semibold">Coming soon</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-sm text-deep font-semibold">Robotic arm reaching a target</figcaption>
+        </figure>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-[#effceb] text-[#274e13] font-bold border-b border-[#9fd08e]">
+    </section>
+
+    <!-- ============ 6. OPERATIONAL REQUIREMENTS ============ -->
+    <section>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-deep">Operational requirements</h2>
+        </div>
+        <span class="self-start md:self-auto text-xs bg-white border border-leaf text-deep font-semibold px-3 py-1 rounded-full">v1.1 · updated after Sprint 2</span>
+      </div>
+
+      <div class="mt-8 md:overflow-x-auto rounded-xl overflow-hidden">
+        <table class="table-cards w-full text-left text-sm">
+          <thead class="bg-deep text-white">
             <tr>
-              <th class="p-4">Code</th>
-              <th class="p-4">Requirement</th>
-              <th class="p-4">Tolerance</th>
+              <th class="px-5 py-3 font-semibold">Code</th>
+              <th class="px-5 py-3 font-semibold">Requirement</th>
+              <th class="px-5 py-3 font-semibold">Validation criteria</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100 font-mono text-xs text-gray-700">
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">1.B.1</td>
-              <td class="p-4 font-sans text-gray-800">Emergency Stop: Car halts if an obstacle is within 10 cm in front.</td>
-              <td class="p-4 text-[#274e13] font-bold">Stop distance &le; 10 cm</td>
+          <tbody class="bg-white divide-y divide-sage">
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">1.B.1</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">Emergency stop: the car halts if an obstacle is detected in front or behind (LiDAR stop zone or ultrasonic sensors).</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">LiDAR ≤ 30 cm · Ultrasonic ≤ 20 cm</td>
             </tr>
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">2.A.1</td>
-              <td class="p-4 font-sans text-gray-800">Instantaneous Power Measurement: Measure and display current/voltage per module.</td>
-              <td class="p-4 text-[#274e13] font-bold">5% error, 1 Hz refresh</td>
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">2.A.1</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">Instantaneous power: measure and display current and voltage per module.</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">5% error, 1 Hz refresh</td>
             </tr>
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">2.A.2</td>
-              <td class="p-4 font-sans text-gray-800">Cumulative Energy Tracking: Calculate total energy consumed since startup (Wh).</td>
-              <td class="p-4 text-[#274e13] font-bold">5% error (Wh)</td>
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">2.A.2</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">Cumulative energy: total energy consumed since start-up (Wh).</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">5% error (Wh)</td>
             </tr>
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">3.A.1</td>
-              <td class="p-4 font-sans text-gray-800">SLAM Map Localization: Estimate car position on generated map.</td>
-              <td class="p-4 text-[#274e13] font-bold">Max error = 10 cm</td>
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">3.A.1</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">SLAM localisation: estimate the car's position on the generated map.</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">Max error 10 cm</td>
             </tr>
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">4.A.1</td>
-              <td class="p-4 font-sans text-gray-800">Waste AI Recognition: Detect cans/bottles on ground up to 1.5 m via camera.</td>
-              <td class="p-4 text-[#274e13] font-bold">&gt; 80% detection rate</td>
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">4.A.1</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">Waste recognition: detect cans and bottles on the ground up to 1.5 m with the camera.</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">&gt; 80% detection rate</td>
             </tr>
-            <tr class="hover:bg-[#effceb]/50">
-              <td class="p-4 font-bold text-[#4f943c]">6.A.1</td>
-              <td class="p-4 font-sans text-gray-800">Robotic Arm Pick & Place: Retrieve identified waste and place in container.</td>
-              <td class="p-4 text-[#274e13] font-bold">&gt; 70% success / 10 trials</td>
+            <tr class="row-bar">
+              <td data-label="Code" class="px-5 py-4 font-bold text-primary font-mono">6.A.1</td>
+              <td data-label="Requirement" class="px-5 py-4 text-gray-800">Robotic arm pick &amp; place: retrieve identified waste and drop it in the container.</td>
+              <td data-label="Validation criteria" class="px-5 py-4 text-deep font-semibold">&gt; 70% success over 10 trials</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-  </div>
+  </main>
 
-  <!-- SHARED FOOTER -->
-  <footer class="bg-[#274e13] text-[#b8daac] py-8 border-t border-[#4f943c]">
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-deep text-sage py-8">
     <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-3">
-      <div class="flex justify-center">
-        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#4f943c] hover:bg-[#FF69B4] text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm">
-          <i class="fa-brands fa-google-drive text-sm"></i> Access Shared Project Drive
-        </a>
+      <div class="flex justify-center flex-wrap gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-github text-sm"></i> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-google-drive text-sm"></i> Project Drive</a>
       </div>
-      <p class="font-medium">© 2026 ECOSense Project — Autonomous Eco-Robotics & Energy Telemetry Platform (GEIcar).</p>
-      <p class="text-[#FF69B4]">Developed at INSA Toulouse — GEI Department.</p>
+      <p class="font-medium">© 2026–2027 EcoSense Project — Autonomous Eco-Robotics &amp; Energy Telemetry Platform (GEIcar).</p>
+      <p class="text-pink">Developed at INSA Toulouse — GEI Department.</p>
     </div>
   </footer>
 

@@ -1,0 +1,71 @@
+/* EcoSense — shared styles */
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; background: #effceb; color: #1f2d17; }
+
+/* Step arrows between cards */
+.step-arrow { color: #ff69b4; font-size: 1.5rem; line-height: 1; }
+
+/* Table rows with a left accent bar */
+.row-bar td:first-child { box-shadow: inset 4px 0 0 #4f943c; }
+
+/* Hotspots on the annotated car photo */
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 2rem; height: 2rem;
+  border-radius: 9999px;
+  background: #ff69b4;
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Lightbox */
+[data-lightbox] { cursor: zoom-in; }
+#lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 30, 8, .88);
+}
+#lightbox.open { display: flex; }
+#lightbox figure { max-width: min(1100px, 100%); margin: 0; }
+#lightbox img { max-height: 80vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 1rem; }
+#lightbox figcaption { color: #b8daac; text-align: center; font-size: .85rem; margin-top: .75rem; }
+#lightbox button {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+  background: #ff69b4; color: #fff; font-size: 1.25rem;
+}
+
+/* ---------- Mobile ---------- */
+html { -webkit-text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Tables turn into stacked cards on phones (labels come from data-label) */
+@media (max-width: 767px) {
+  .table-cards thead { display: none; }
+  .table-cards, .table-cards tbody, .table-cards tr, .table-cards td { display: block; width: 100%; }
+  .table-cards tr { padding: .9rem 1rem; box-shadow: inset 4px 0 0 #4f943c; }
+  .table-cards.row-bar td:first-child, .table-cards .row-bar td:first-child { box-shadow: none; }
+  .table-cards td { padding: .15rem 0 !important; }
+  .table-cards td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: .45rem;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #4f943c;
+  }
+}
+
+/* Horizontal swipe row (roadmap on phones) */
+.swipe-row { scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row > * { scroll-snap-align: start; }

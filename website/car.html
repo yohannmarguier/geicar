@@ -1,169 +1,230 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>EcoSense - The Car</title>
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>EcoSense — The Car</title>
+  <meta name="description" content="Hardware, sensors and software stack of the EcoSense GEIcar: Jetson Nano, Raspberry Pi, RPLidar SLAM, ultrasonic emergency stop, YOLOv8n vision, robotic arm and Hall-effect energy monitoring.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EcoSense — The Car">
+  <meta property="og:description" content="Inside the EcoSense GEIcar: sensors, compute, robotic arm and energy telemetry.">
+  <meta property="og:image" content="https://geicar-ecosense.netlify.app/assets/img/car-hero.jpg">
+  <meta property="og:url" content="https://geicar-ecosense.netlify.app/car.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .bg-mint { background-color: #effceb; }
-    .bg-deep { background-color: #274e13; }
-    .bg-primary { background-color: #4f943c; }
-    .bg-medium { background-color: #73b54f; }
-    .bg-soft { background-color: #9fd08e; }
-    .bg-sage { background-color: #b8daac; }
-    .bg-hold { background-color: #FF69B4; }
-    
-    .text-deep { color: #274e13; }
-    .text-primary { color: #4f943c; }
-    .text-medium { color: #73b54f; }
-    
-    .border-primary { border-color: #4f943c; }
-    .border-soft { border-color: #9fd08e; }
-    .border-sage { border-color: #b8daac; }
-  </style>
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="bg-[#effceb] text-gray-800 font-sans flex flex-col min-h-screen">
-  
-  <!-- SHARED NAVIGATION BAR -->
-  <nav class="bg-[#274e13] text-white border-b border-[#274e13] sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-3 text-xl font-bold tracking-tight text-[#effceb]">
-        <i class="fa-solid fa-leaf text-[#9fd08e]"></i> <span>EcoSense</span>
+<body class="bg-mint text-gray-800 flex flex-col min-h-screen">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="bg-deep text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-mint">
+        <i class="fa-solid fa-leaf text-leaf"></i> <span>EcoSense <span class="text-pink">by Lunch Team</span></span>
       </a>
-      <div class="hidden md:flex space-x-8 font-medium text-sm">
-        <a href="index.html" class="hover:text-[#FF69B4] transition ">Home</a>
-        <a href="documentation.html" class="hover:text-[#FF69B4] transition ">Documentation</a>
-        <a href="team.html" class="hover:text-[#FF69B4] transition ">Team</a>
-        <a href="car.html" class="hover:text-[#FF69B4] transition text-[#FF69B4] font-bold underline underline-offset-8">The Car</a>
-        <a href="get-yours.html" class="hover:text-[#FF69B4] transition ">Get Yours</a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium" aria-label="Main">
+        <a href="index.html" class="hover:text-pink transition">Home</a>
+        <a href="documentation.html" class="hover:text-pink transition">Documentation</a>
+        <a href="team.html" class="hover:text-pink transition">Team</a>
+        <a href="car.html" class="text-pink font-bold underline underline-offset-8" aria-current="page">The Car</a>
+        <a href="get-yours.html" class="hover:text-pink transition">Open Source</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-brands fa-github text-sm"></i> GitHub
+        </a>
+        <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg bg-primary text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars"></i></button>
       </div>
-      <a href="https://github.com/yohannmarguier/geicar" target="_blank" class="bg-[#4f943c] hover:bg-[#FF69B4] text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-sm">
-        <i class="fa-brands fa-github text-sm"></i> GitHub
-      </a>
     </div>
-  </nav>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-primary px-4 pb-4 text-sm" aria-label="Mobile">
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="index.html">Home</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="documentation.html">Documentation</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="team.html">Team</a>
+      <a class="block py-3 border-b border-primary/60 font-bold text-pink" href="car.html">The Car</a>
+      <a class="block py-3 border-b border-primary/60 hover:text-pink" href="get-yours.html">Open Source</a>
+      <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-xs font-semibold"><i class="fa-brands fa-github"></i> GitHub</a>
+    </nav>
+  </header>
 
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 w-full space-y-12 md:space-y-14">
 
-  <div class="max-w-7xl mx-auto px-6 py-12 flex-grow w-full space-y-12">
-    <!-- TITLE -->
+    <!-- ============ TITLE ============ -->
     <div class="text-center max-w-3xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-bold text-[#274e13]">The Car (GEIcar Platform)</h1>
-      <p class="text-gray-600 mt-2 text-sm">Hardware specs, onboard sensor stack, and interactive telemetry supervision HMI.</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-deep">The Car</h1>
+      <p class="mt-2 text-gray-600 text-sm md:text-base">Hardware, on-board sensors and software stack of our autonomous waste-collecting vehicle.</p>
     </div>
 
-    <!-- HARDWARE SPECS GRID -->
-    <div class="grid md:grid-cols-4 gap-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="text-[#4f943c] text-2xl mb-2"><i class="fa-solid fa-microchip"></i></div>
-        <h3 class="font-bold text-[#274e13]">Compute Board</h3>
-        <p class="text-xs text-gray-600 mt-1">Nvidia Jetson Orin Nano for edge AI inference & ROS 2 node execution.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="text-[#4f943c] text-2xl mb-2"><i class="fa-solid fa-radar"></i></div>
-        <h3 class="font-bold text-[#274e13]">Sensors Stack</h3>
-        <p class="text-xs text-gray-600 mt-1">2D LIDAR, ultrasonic array, IMU sensor, and HD RGB camera feed.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="text-[#4f943c] text-2xl mb-2"><i class="fa-solid fa-hand"></i></div>
-        <h3 class="font-bold text-[#274e13]">Manipulator Arm</h3>
-        <p class="text-xs text-gray-600 mt-1">Multi-DOF robotic arm with customized claw end-effector & collection bin.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#9fd08e]">
-        <div class="text-[#4f943c] text-2xl mb-2"><i class="fa-solid fa-car-battery"></i></div>
-        <h3 class="font-bold text-[#274e13]">Power Module</h3>
-        <p class="text-xs text-gray-600 mt-1">Inline voltage & current sensors sending live Wh telemetry to HMI.</p>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE HMI DEMO -->
-    <div class="bg-[#274e13] rounded-3xl p-8 text-white shadow-xl border border-[#4f943c]">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-[#4f943c] pb-4 gap-4">
-        <div>
-          <h2 class="text-xl font-bold flex items-center gap-2">
-            <i class="fa-solid fa-desktop text-[#9fd08e]"></i> Live HMI Supervision Dashboard
-          </h2>
-          <p class="text-xs text-[#b8daac]">Simulated real-time vehicle telemetry stream over WebSockets / ROSbridge</p>
+    <!-- ============ ANNOTATED PHOTO ============ -->
+    <section class="grid lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-3">
+        <div class="p-2 bg-primary rounded-2xl shadow-xl">
+          <div class="relative">
+            <img src="assets/img/car-hero.jpg" alt="Annotated photo of the EcoSense GEIcar" class="rounded-xl w-full" width="1396" height="1400">
+            <!-- Hotspots: positions are % of the photo (left, top) -->
+            <span class="hotspot" style="left:24%;top:16%" aria-hidden="true">1</span>
+            <span class="hotspot" style="left:33%;top:36%" aria-hidden="true">2</span>
+            <span class="hotspot" style="left:53%;top:71%" aria-hidden="true">3</span>
+            <span class="hotspot" style="left:84%;top:63%" aria-hidden="true">4</span>
+          </div>
         </div>
-        <span class="bg-[#4f943c] text-white text-xs px-3 py-1 rounded-full font-mono flex items-center gap-2">
-          <span class="w-2 h-2 bg-[#9fd08e] rounded-full animate-pulse"></span> ROS2 Connected: /ecosense/telemetry
+      </div>
+      <ol class="lg:col-span-2 space-y-4">
+        <li class="flex gap-4 bg-white rounded-xl border border-leaf p-5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-pink text-white font-bold flex items-center justify-center">1</span>
+          <div><h3 class="font-bold text-deep">Sensor mast</h3><p class="text-sm text-gray-600 mt-1">Raised perception unit for a clear 360° view above the bodywork.</p></div>
+        </li>
+        <li class="flex gap-4 bg-white rounded-xl border border-leaf p-5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-pink text-white font-bold flex items-center justify-center">2</span>
+          <div><h3 class="font-bold text-deep">Electronics bay</h3><p class="text-sm text-gray-600 mt-1">Jetson Nano, Raspberry Pi, STM32 boards and the current/voltage sensors that monitor each of them.</p></div>
+        </li>
+        <li class="flex gap-4 bg-white rounded-xl border border-leaf p-5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-pink text-white font-bold flex items-center justify-center">3</span>
+          <div><h3 class="font-bold text-deep">Ultrasonic sensors</h3><p class="text-sm text-gray-600 mt-1">Front and rear sensors that trigger the emergency stop below 20 cm.</p></div>
+        </li>
+        <li class="flex gap-4 bg-white rounded-xl border border-leaf p-5">
+          <span class="shrink-0 w-8 h-8 rounded-full bg-pink text-white font-bold flex items-center justify-center">4</span>
+          <div><h3 class="font-bold text-deep">Robotic arm</h3><p class="text-sm text-gray-600 mt-1">3D-printed arm and gripper, positioned by inverse kinematics.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ HARDWARE SPECS ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">On-board stack</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <div class="w-11 h-11 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-lg"><i class="fa-solid fa-microchip"></i></div>
+          <h3 class="mt-4 font-bold text-deep">Compute</h3>
+          <p class="mt-1 text-sm text-gray-600">NVIDIA Jetson Nano for AI inference and LiDAR processing; Raspberry Pi for vehicle control and remote access; STM32 boards.</p>
+        </article>
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <div class="w-11 h-11 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-lg"><i class="fa-solid fa-satellite-dish"></i></div>
+          <h3 class="mt-4 font-bold text-deep">Perception</h3>
+          <p class="mt-1 text-sm text-gray-600">RPLidar (360°, 10 Hz), front and rear ultrasonic sensors, on-board RGB camera.</p>
+        </article>
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <div class="w-11 h-11 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-lg"><i class="fa-solid fa-hand"></i></div>
+          <h3 class="mt-4 font-bold text-deep">Manipulation</h3>
+          <p class="mt-1 text-sm text-gray-600">Multi-joint 3D-printed robotic arm with gripper, controlled through inverse kinematics.</p>
+        </article>
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <div class="w-11 h-11 rounded-xl bg-mint text-primary border border-leaf flex items-center justify-center text-lg"><i class="fa-solid fa-bolt"></i></div>
+          <h3 class="mt-4 font-bold text-deep">Energy monitoring</h3>
+          <p class="mt-1 text-sm text-gray-600">ACS725 Hall-effect current sensors + voltage dividers read by an Arduino; power and Wh sent to the Raspberry Pi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SOFTWARE PIPELINE ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Navigation pipeline (ROS 2)</h2>
+      <div class="mt-8 flex flex-col lg:flex-row items-stretch gap-3">
+        <div class="flex-1 bg-white rounded-xl border border-leaf p-5"><h3 class="font-bold text-deep">01 · LiDAR</h3><p class="mt-1 text-sm text-gray-600">RPLidar on the Jetson Nano, stable 10 Hz scans.</p></div>
+        <div class="step-arrow self-center rotate-90 lg:rotate-0" aria-hidden="true">→</div>
+        <div class="flex-1 bg-white rounded-xl border border-leaf p-5"><h3 class="font-bold text-deep">02 · Odometry</h3><p class="mt-1 text-sm text-gray-600">rf2o estimates motion by matching successive scans.</p></div>
+        <div class="step-arrow self-center rotate-90 lg:rotate-0" aria-hidden="true">→</div>
+        <div class="flex-1 bg-white rounded-xl border border-leaf p-5"><h3 class="font-bold text-deep">03 · Fusion</h3><p class="mt-1 text-sm text-gray-600">EKF (robot_localization) for a smooth, continuous pose.</p></div>
+        <div class="step-arrow self-center rotate-90 lg:rotate-0" aria-hidden="true">→</div>
+        <div class="flex-1 bg-white rounded-xl border border-leaf p-5"><h3 class="font-bold text-deep">04 · Map</h3><p class="mt-1 text-sm text-gray-600">slam_toolbox 2D occupancy map, saved and reusable.</p></div>
+        <div class="step-arrow self-center rotate-90 lg:rotate-0" aria-hidden="true">→</div>
+        <div class="flex-1 bg-white rounded-xl border border-leaf p-5"><h3 class="font-bold text-deep">05 · Explore</h3><p class="mt-1 text-sm text-gray-600">Nav2 (Hybrid-A* + MPPI) and explore_lite. <span class="text-pink font-semibold whitespace-nowrap">Sprint 3</span></p></div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section>
+      <h2 class="text-2xl font-bold text-deep">Gallery</h2>
+      <p class="mt-4 text-sm text-gray-500">Click a photo to enlarge it.</p>
+      <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4">
+        <figure class="group">
+          <img src="assets/img/car-wiring.jpg" alt="Electronics bay wiring inside the car" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Electronics bay and wiring</figcaption>
+        </figure>
+        <figure class="group">
+          <img src="assets/img/car-corridor.jpg" alt="Emergency-stop test in a corridor" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Emergency-stop test in the corridor</figcaption>
+        </figure>
+        <figure class="group">
+          <img src="assets/img/robotic-arm.jpg" alt="Robotic arm reaching a commanded position" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Robotic arm reaching a target</figcaption>
+        </figure>
+        <figure class="group">
+          <img src="assets/img/energy-bench.jpg" alt="Checking current sensor readings against a multimeter" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Sensor readings checked with a multimeter</figcaption>
+        </figure>
+        <figure class="group">
+          <img src="assets/img/energy-monitor.jpg" alt="Live energy monitoring plot" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Live power monitoring</figcaption>
+        </figure>
+        <figure class="group">
+          <img src="assets/img/yolo-jetson.jpg" alt="YOLO object detection running on the Jetson" data-lightbox loading="lazy" class="w-full h-48 md:h-60 object-cover rounded-xl border-4 border-sage group-hover:border-pink transition">
+          <figcaption class="mt-2 text-xs text-gray-600">Real-time detection on the Jetson</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ HMI PREVIEW ============ -->
+    <section class="bg-deep rounded-3xl p-6 md:p-8 text-white shadow-xl">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-primary pb-5 mb-6">
+        <div>
+          <h2 class="mt-1 text-2xl font-bold">Supervision dashboard preview</h2>
+          <p class="text-xs text-sage mt-1">Mock-up of the planned live interface. Values are illustrative, not a live stream.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 bg-pink/20 text-pink border border-pink/60 text-xs font-semibold px-3 py-1 rounded-full">
+          <i class="fa-solid fa-flask"></i> Simulated preview
         </span>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- SIMULATED CAMERA STREAM -->
-        <div class="md:col-span-2 bg-black rounded-2xl p-4 border border-[#4f943c] relative flex flex-col justify-between h-72">
-          <div class="flex justify-between items-center text-xs text-[#9fd08e] font-mono">
-            <span>TOPIC: /camera/image_raw</span>
-            <span>FORMAT: RGB8 (640x480 @ 30fps)</span>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Camera -->
+        <div class="md:col-span-2 bg-black rounded-2xl p-4 border border-primary relative flex flex-col justify-between min-h-[18rem]">
+          <div class="flex justify-between text-[11px] text-leaf font-mono gap-4">
+            <span>/camera/image_raw</span><span>YOLOv8n</span>
           </div>
-          
-          <!-- Bounding box simulation -->
-          <div class="absolute top-1/4 left-1/3 border-2 border-[#9fd08e] bg-[#9fd08e]/10 p-2 rounded text-xs font-mono text-[#effceb]">
-            <i class="fa-solid fa-[#fa-can] fa-box text-[#9fd08e] mr-1"></i> Plastic Bottle (94%)<br>
-            <span class="text-[10px] text-[#b8daac]">Dist: 0.82m · Angle: -5.4°</span>
+          <div class="absolute top-1/4 left-1/3 border-2 border-pink bg-pink/10 p-2 rounded text-xs font-mono">
+            bottle 0.91<br><span class="text-[10px] text-sage">dist 0.82 m</span>
           </div>
-
-          <div class="text-center text-gray-500 text-xs font-mono">
-            [ AI Inference Stream Active — Model: YOLOv8-Nano ]
-          </div>
-
-          <div class="flex justify-between items-center text-xs text-gray-400 font-mono">
-            <span>Status: PATROL_SEARCHING</span>
-            <span>Speed: 0.25 m/s</span>
+          <div class="flex justify-between text-[11px] text-gray-400 font-mono gap-4">
+            <span>mode: EXPLORE</span><span>e-stop: armed</span>
           </div>
         </div>
 
-        <!-- LIVE POWER & BATTERY TELEMETRY -->
-        <div class="bg-[#1f3e0f] rounded-2xl p-6 border border-[#4f943c] space-y-6">
-          <h3 class="text-sm font-bold text-[#effceb] uppercase tracking-wider flex items-center gap-2">
-            <i class="fa-solid fa-plug-circle-bolt text-[#9fd08e]"></i> Energy Metrics
-          </h3>
-
-          <!-- Battery gauge -->
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-[#b8daac]">Battery Level</span>
-              <span class="font-bold text-[#9fd08e]">85%</span>
-            </div>
-            <div class="w-full bg-black/40 h-3 rounded-full overflow-hidden border border-[#4f943c]">
-              <div class="bg-[#73b54f] h-full w-[85%]"></div>
-            </div>
-            <p class="text-[10px] text-gray-400 mt-1">Alert: 20% · Auto-Return: 10%</p>
+        <!-- Energy -->
+        <div class="bg-[#1d3b0e] rounded-2xl p-6 border border-primary space-y-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-plug-circle-bolt text-leaf"></i> Energy</h3>
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between"><span class="text-sage">I1 · Jetson Nano</span><span class="text-leaf font-bold">1.52 A</span></div>
+            <div class="flex justify-between"><span class="text-sage">I2 · Raspberry Pi</span><span class="text-leaf font-bold">0.57 A</span></div>
+            <div class="flex justify-between"><span class="text-sage">I3 · STM32</span><span class="text-leaf font-bold">2.12 A</span></div>
+            <div class="flex justify-between"><span class="text-sage">I4 · STM32</span><span class="text-leaf font-bold">0.46 A</span></div>
           </div>
-
-          <div class="space-y-3 font-mono text-xs border-t border-[#4f943c] pt-4">
-            <div class="flex justify-between">
-              <span class="text-[#b8daac]">Voltage:</span>
-              <span class="text-white font-bold">12.4 V</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-[#b8daac]">Instantaneous Power:</span>
-              <span class="text-[#9fd08e] font-bold">14.8 W</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-[#b8daac]">Cumulative Energy:</span>
-              <span class="text-[#9fd08e] font-bold">4.12 Wh</span>
-            </div>
-            <div class="flex justify-between border-t border-[#4f943c]/50 pt-2">
-              <span class="text-[#b8daac]">E-Stop Status:</span>
-              <span class="text-[#9fd08e] font-bold">CLEAR (&gt;10cm)</span>
-            </div>
+          <div class="space-y-2 font-mono text-xs border-t border-primary pt-4">
+            <div class="flex justify-between"><span class="text-sage">Cumulative energy</span><span class="font-bold">4.12 Wh</span></div>
+            <div class="flex justify-between"><span class="text-sage">E-stop LiDAR</span><span class="font-bold">30 cm</span></div>
+            <div class="flex justify-between"><span class="text-sage">E-stop ultrasonic</span><span class="font-bold">20 cm</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  
-  <!-- SHARED FOOTER -->
-  <footer class="bg-[#274e13] text-[#b8daac] py-8 border-t border-[#4f943c]">
-    <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-2">
-      <p class="font-medium">© 2026 ECOSense Project — Autonomous Eco-Robotics & Energy Telemetry Platform (GEIcar).</p>
-      <p class="text-[#FF69B4]">Developed at INSA Toulouse — GEI Department.</p>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-deep text-sage py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs space-y-3">
+      <div class="flex justify-center flex-wrap gap-2">
+        <a href="https://github.com/yohannmarguier/geicar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-github text-sm"></i> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1Z_uBNZ_2eqbVME5U0t8EypFXBOtVMlvv?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary hover:bg-pink text-white px-4 py-2 rounded-lg font-semibold transition"><i class="fa-brands fa-google-drive text-sm"></i> Project Drive</a>
+      </div>
+      <p class="font-medium">© 2026–2027 EcoSense Project — Autonomous Eco-Robotics &amp; Energy Telemetry Platform (GEIcar).</p>
+      <p class="text-pink">Developed at INSA Toulouse — GEI Department.</p>
     </div>
   </footer>
 
