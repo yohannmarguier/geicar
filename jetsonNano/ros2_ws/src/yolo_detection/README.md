@@ -1,8 +1,12 @@
 # Computer vision: YOLOv8 object detection on the Jetson Nano
 
-The car detects **bouteille / canette / gobelet** with a YOLOv8n model trained
-on a custom Roboflow dataset. The detection runs on the Jetson Nano, inside the
-`ros-humble` docker container, as a ROS2 node.
+The car detects **bouteille / canette** with a YOLOv8n model trained on a
+custom dataset (`dataset_2classes`, training run `dechets_v2-2`). The detection
+runs on the Jetson Nano, inside the `ros-humble` docker container, as a ROS2 node.
+
+> The previous model (until December 2026) also had a `gobelet` class. The
+> current model **does not detect cups (`gobelet`)** any more: it was trained on
+> bottles and cans only. Add cups back to the dataset and re-train if needed.
 
 ```
 usb_cam ──image_raw──▶ yolo_detection_node ──detections────────▶ (Raspberry: car_control…)
@@ -34,9 +38,10 @@ Files:
 
 | Item | Status |
 |------|--------|
-| Same detections as ultralytics on the validation set (PC) | Tested |
-| Node on the car: camera -> YOLO -> web live view, in an isolated workspace of the `ros-humble` container | Tested (inference ~121 ms on the Jetson CPU, ~5 FPS with the browser open on the Jetson) |
-| `bouteille` class | **Weak**: often not detected on the car (val mAP50 0.39 at imgsz 320, only 4 bottles in the validation set). A fine-tuning with photos taken by the car camera is planned |
+| Same detections as ultralytics on the validation set (PC, current model: same classes on 91/91 images) | Tested |
+| Node on the car: camera -> YOLO -> web live view, in an isolated workspace of the `ros-humble` container | Tested with the **previous** model (inference ~121 ms on the Jetson CPU, ~5 FPS with the browser open on the Jetson). Same network size, so similar timings are expected |
+| Current model (`dechets_v2-2`) on the car | **Not tested yet**: only validated on the PC (see the table in section 1) |
+| `gobelet` class | Not in the current model |
 | Start from `geicar.jetson.launch.py` (with lidar + system check) | Not tested on the car |
 | `detections` received on the Raspberry (`interfaces` rebuilt there) | Not tested |
 | Use of the detections to approach an object / by the arm | Not implemented |
@@ -59,16 +64,21 @@ yolo export model=runs/detect/train/weights/best.pt format=onnx imgsz=320 opset=
 ```
 
 - **Do not** add `nms=True`: the node does the NMS itself.
-- `imgsz` is the network input size. Results on the validation set:
+- `imgsz` is the network input size. The current model was trained at 640 and
+  exported at 320. Results on the `dataset_2classes` validation set (91 images,
+  22 bottles, 16 cans — a small set, so treat the numbers as indicative), measured
+  with `yolo val` on the ONNX files:
 
-  | Model           | imgsz | mAP50 | mAP50-95 | Inference on a PC CPU |
-  |-----------------|-------|-------|----------|-----------------------|
-  | `best.onnx`     | 320   | 0.670 | 0.584    | ~23 ms                |
-  | (640 export, not in git) | 640   | 0.753 | 0.662    | ~79 ms                |
+  | Model                                   | imgsz | mAP50 | mAP50-95 | Inference on a PC CPU |
+  |-----------------------------------------|-------|-------|----------|-----------------------|
+  | `best.onnx` (current, `dechets_v2-2`)   | 320   | 0.957 | 0.830    | ~20 ms                |
+  | `dechets_v2-2` 640 export (not in git)  | 640   | 0.953 | 0.880    | ~67 ms                |
+  | previous `best.onnx` (3 classes)        | 320   | 0.204 | 0.176    | ~20 ms                |
 
   The Jetson Nano CPU is roughly 10x slower than a PC: use **320** to get a usable
-  frame rate, and switch to 640 only if precision matters more than speed.
-  Re-training at `imgsz=320` would probably recover part of the lost precision.
+  frame rate, and switch to 640 only if box precision matters more than speed.
+  To re-export the current model:
+  `yolo export model=runs/detect/dechets_v2-2/weights/best.pt format=onnx imgsz=320 opset=12 simplify=True`
 
 Check the exported model on your PC before going to the car:
 
@@ -201,7 +211,7 @@ ros2 launch yolo_detection yolo.launch.py
 Expected logs:
 ```
 Live view: http://<jetson_ip>:8080/
-YOLO ready: best.onnx | input 320x320 | 3 classes ['bouteille', 'canette', 'gobelet'] | ...
+YOLO ready: best.onnx | input 320x320 | 2 classes ['bouteille', 'canette'] | ...
 First image received: 640x480 rgb8
  3.0 FPS | inference  300 ms | canette(0.87)
 ```
@@ -230,7 +240,8 @@ ros2 topic hz /detections
 ```
 
 What to test, watching the browser:
-- Each class (bouteille, canette, gobelet) seen alone, then several at once
+- Each class (bouteille, canette) seen alone, then several at once
+- A cup (`gobelet`) must **not** be detected as a bottle or can (not a class of the current model)
 - Distance: from how far is each object still detected?
 - Position: center, left and right edges of the image
 - Lighting: room light, outdoor, backlight
