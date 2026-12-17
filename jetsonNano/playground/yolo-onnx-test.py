@@ -38,7 +38,7 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--model', required=True, help='Path to the .onnx model')
     p.add_argument('--source', default='0', help='Webcam index, video or image file')
-    p.add_argument('--conf', type=float, default=0.4, help='Confidence threshold')
+    p.add_argument('--conf', type=float, default=0.55, help='Confidence threshold')
     p.add_argument('--iou', type=float, default=0.5, help='NMS IoU threshold')
     p.add_argument('--backend', default='onnxruntime', choices=['onnxruntime', 'opencv'])
     p.add_argument('--threads', type=int, default=4)

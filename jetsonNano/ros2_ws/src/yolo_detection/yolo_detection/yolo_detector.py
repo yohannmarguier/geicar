@@ -35,7 +35,7 @@ class Detection:
 class YoloV8Onnx:
     """Wraps an ultralytics YOLOv8 detection model exported to ONNX."""
 
-    def __init__(self, model_path: str, conf_threshold: float = 0.4,
+    def __init__(self, model_path: str, conf_threshold: float = 0.55,
                  iou_threshold: float = 0.5, num_threads: int = 4,
                  backend: str = 'onnxruntime'):
         self.conf_threshold = conf_threshold

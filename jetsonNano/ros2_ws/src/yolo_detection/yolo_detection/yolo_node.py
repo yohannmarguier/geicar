@@ -50,7 +50,7 @@ class YoloNode(Node):
 
         self.declare_parameter('model_path', default_model)
         self.declare_parameter('backend', 'onnxruntime')   # onnxruntime | opencv
-        self.declare_parameter('conf_threshold', 0.4)
+        self.declare_parameter('conf_threshold', 0.55)
         self.declare_parameter('iou_threshold', 0.5)
         self.declare_parameter('num_threads', 4)            # Jetson Nano = 4 cores
         self.declare_parameter('max_fps', 0.0)              # 0 = as fast as possible

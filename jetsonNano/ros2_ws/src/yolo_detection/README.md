@@ -299,7 +299,7 @@ it is already the case for `car_control`.)
 |---------------------------|----------------|-------------|
 | `model_path`              | `<share>/models/best.onnx` | ONNX model to load |
 | `backend`                 | `onnxruntime`  | `onnxruntime` or `opencv` (OpenCV DNN, needs OpenCV ≥ 4.7) |
-| `conf_threshold`          | `0.4`          | Minimum confidence |
+| `conf_threshold`          | `0.55`         | Minimum confidence |
 | `iou_threshold`           | `0.5`          | NMS overlap threshold |
 | `num_threads`             | `4`            | CPU threads |
 | `max_fps`                 | `0.0`          | Limit the processing rate (0 = as fast as possible) |
